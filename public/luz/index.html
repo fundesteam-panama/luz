@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habla con Luz · El Faro</title>
+<meta name="description" content="Luz es la orientadora de empleo de El Faro: conversa contigo, te compara con vacantes reales de Empleo 2.0, te arma una ruta de cursos gratuitos y te acompaña hasta que consigas trabajo.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --blue:#005293; --blue-deep:#003B6F; --blue-soft:#E8F1FA; --blue-mid:#2E78C7;
+  --red:#D21034; --red-soft:#FDECEF; --red-ink:#A30D29;
+  --amber:#F2A900; --amber-soft:#FFF6DB;
+  --ok:#0F8A5F; --ok-soft:#E5F5EE; --warn:#B45309; --warn-soft:#FEF3E2;
+  --ink:#172033; --muted:#5A6478; --line:#E4E9F0; --paper:#FFFFFF; --mist:#F5F8FC;
+  --f-display:Poppins,"Segoe UI",Arial,sans-serif; --f-body:Inter,"Segoe UI",Arial,sans-serif;
+  --shadow:0 18px 50px rgba(0,59,111,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--f-display);margin:0;color:var(--blue-deep);text-wrap:balance}
+p{margin:0} a{color:var(--blue)} button,input,textarea{font:inherit} img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Logo de Luz: un faro con su haz de luz */
+.luzlogo{width:44px;height:44px;flex:none}
+
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.marca{display:flex;align-items:center;gap:12px;min-width:0}
+.marca b{font:800 1.25rem var(--f-display);color:var(--blue-deep);letter-spacing:-.01em}
+.marca small{display:block;font:500 .72rem var(--f-body);color:var(--muted);margin-top:-2px}
+.nav .alc{height:38px;border-left:1px solid var(--line);padding-left:12px}
+.tabs{display:flex;background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:7px 14px;font:600 .86rem var(--f-display);color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--blue-deep);box-shadow:0 2px 8px rgba(0,59,111,.1)}
+
+.hero{padding:40px 0 56px;background:
+  radial-gradient(800px 420px at 90% -10%,rgba(242,169,0,.16),transparent 60%),
+  radial-gradient(700px 380px at -10% 110%,rgba(46,120,199,.12),transparent 60%),
+  linear-gradient(180deg,#fff,var(--mist))}
+.hero .wrap{display:grid;grid-template-columns:.95fr 1.05fr;grid-template-areas:"intro panel" "extra panel";column-gap:52px;align-items:start}
+.hero .wrap>*{min-width:0}
+.intro{grid-area:intro}.extra{grid-area:extra}.panel{grid-area:panel}
+.hola{display:inline-flex;align-items:center;gap:8px;font:600 .8rem var(--f-display);color:var(--warn);background:var(--amber-soft);border-radius:99px;padding:5px 12px}
+.hola i{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,169,0,.6)}70%{box-shadow:0 0 0 8px rgba(242,169,0,0)}100%{box-shadow:0 0 0 0 rgba(242,169,0,0)}}
+.intro h1{font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.06;font-weight:800;letter-spacing:-.025em;margin:16px 0 14px}
+.intro h1 em{font-style:normal;color:var(--red)}
+.intro .sub{font-size:1.08rem;color:var(--muted);max-width:50ch}
+
+.compromisos{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.compromisos h3{font-size:.95rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.compromisos ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:c}
+.compromisos li{display:flex;gap:10px;font-size:.92rem;counter-increment:c}
+.compromisos li::before{content:counter(c);flex:none;width:22px;height:22px;border-radius:7px;background:var(--blue-soft);color:var(--blue);font:700 .78rem/22px var(--f-display);text-align:center}
+.historial{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.historial div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.historial b{display:block;font:800 1.35rem/1.1 var(--f-display);color:var(--blue-deep);font-variant-numeric:tabular-nums}
+.historial span{font-size:.72rem;color:var(--muted);line-height:1.25;display:block}
+.hist-nota{font-size:.75rem;color:var(--muted);margin-top:6px}
+
+/* Panel de conversación */
+.panel{background:#fff;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;position:sticky;top:86px;max-height:calc(100vh - 110px);min-height:560px}
+.p-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(135deg,var(--blue-deep),var(--blue));color:#fff;flex:none}
+.p-head .luzlogo{background:#fff;border-radius:50%;padding:4px}
+.p-head b{font:700 1rem var(--f-display);display:block}
+.p-head small{opacity:.88;font-size:.78rem;display:flex;align-items:center;gap:6px}
+.p-head small i{width:7px;height:7px;border-radius:50%;background:#5BE3A8}
+.chat{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;background:linear-gradient(180deg,#fff,var(--mist))}
+.chat>*{flex-shrink:0} /* sin esto, las tarjetas con overflow:hidden se aplastan a 2 px */
+.m{max-width:86%;padding:11px 15px;border-radius:16px;font-size:.95rem;animation:entra .35s ease both}
+.m.luz{align-self:flex-start;background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+.m.yo{align-self:flex-end;background:var(--blue);color:#fff;border-top-right-radius:4px}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.escribe{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;gap:5px}
+.escribe i{width:7px;height:7px;border-radius:50%;background:var(--blue-mid);animation:bota 1.2s infinite}
+.escribe i:nth-child(2){animation-delay:.15s}.escribe i:nth-child(3){animation-delay:.3s}
+@keyframes bota{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.buscando{align-self:stretch;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.buscando b{font:800 1.6rem var(--f-display);color:var(--blue-deep);font-variant-numeric:tabular-nums}
+.buscando span{color:var(--muted);font-size:.86rem}
+.barra{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--amber));transition:width .4s}
+.opciones{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%}
+.opciones button{border:1px solid var(--blue-mid);background:#fff;color:var(--blue);border-radius:99px;padding:6px 12px;font-size:.84rem;cursor:pointer}
+.opciones button:hover{background:var(--blue-soft)}
+
+/* Tarjetas de vacantes dentro de la conversación */
+.vac{align-self:stretch;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;animation:entra .4s ease both}
+.vac-top{display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.vac-top>*{min-width:0}
+.vac h3{font-size:.98rem}
+.vac .emp{font-size:.8rem;color:var(--muted)}
+.vac .ver{font-size:.78rem;font-weight:600;text-decoration:none}
+.anillo{position:relative;width:60px;height:60px}
+.anillo svg{width:60px;height:60px;transform:rotate(-90deg)}
+.anillo circle{fill:none;stroke-width:9}
+.anillo .f{stroke:var(--line)} .anillo .v{stroke:url(#g);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+.anillo b{position:absolute;inset:0;display:grid;place-items:center;font:800 .92rem var(--f-display);color:var(--blue-deep)}
+.vac-b{padding:12px 14px;display:grid;gap:10px;font-size:.88rem}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dos>div{border-radius:10px;padding:8px 10px}
+.tiene{background:var(--ok-soft)}.falta{background:var(--warn-soft)}
+.dos h4{margin:0 0 2px;font:700 .76rem var(--f-display)}
+.tiene h4{color:var(--ok)}.falta h4{color:var(--warn)}
+.dos ul{margin:0;padding-left:16px;font-size:.82rem}
+.ruta{margin:0;padding:0 0 0 14px;list-style:none;border-left:3px solid var(--blue-soft);display:grid;gap:8px}
+.ruta li{position:relative}
+.ruta li::before{content:"";position:absolute;left:-21px;top:4px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.ruta .s{font:700 .68rem var(--f-display);color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.ruta .meta{font-size:.74rem;color:var(--muted)}
+
+/* Seguimiento */
+.seg{align-self:stretch;background:var(--amber-soft);border:1px solid #F5DC94;border-radius:16px;padding:14px 16px;display:grid;gap:10px;animation:entra .4s ease both}
+.seg h3{font-size:1rem}
+.seg .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg input[type=text],.seg input[type=email],.seg input[type=tel],.tal input,.tal textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.seg input:focus,.tal input:focus,.tal textarea:focus{outline:none;border-color:var(--blue-mid)}
+.seg label.chk{display:flex;gap:8px;align-items:flex-start;font-size:.84rem}
+.seg label.chk input{margin-top:3px;accent-color:var(--blue)}
+.seg label.chk ul{margin:4px 0 0;padding-left:18px}
+.m.luz a{color:var(--blue);font-weight:600;word-break:break-all}
+.correo{align-self:stretch;background:#fff;border:1px dashed var(--blue-mid);border-radius:14px;padding:12px 14px;font-size:.88rem;white-space:pre-wrap}
+.correo .asunto{font:700 .9rem var(--f-display);color:var(--blue-deep);margin-bottom:6px;white-space:normal}
+
+.entrada{flex:none;border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;background:#fff}
+.entrada textarea{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;resize:none;height:48px;max-height:120px;line-height:1.4;outline:none}
+.entrada textarea:focus{border-color:var(--blue-mid)}
+.clip{flex:none;width:48px;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--blue);display:grid;place-items:center;cursor:pointer}
+.clip:hover{border-color:var(--blue-mid);background:var(--blue-soft)}
+.clip svg{width:22px;height:22px}
+.hojacard{align-self:stretch;background:#fff;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:14px;padding:12px 14px;font-size:.9rem;animation:entra .35s ease both}
+.hojacard h4{margin:0 0 6px;font:700 .92rem var(--f-display);color:var(--blue-deep)}
+.hojacard ol{margin:0;padding-left:20px;display:grid;gap:5px}
+.hojacard .nota{font-size:.8rem;color:var(--muted);margin-top:8px}
+.descarga{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff !important;text-decoration:none;border-radius:12px;padding:10px 14px;font-weight:700;word-break:normal !important}
+.m.adj{font-size:.88rem}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:0 18px;font:700 .95rem var(--f-display);cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:48px}
+.btn:hover{background:var(--red-ink)} .btn:disabled{opacity:.55;cursor:wait}
+.btn.azul{background:var(--blue)} .btn.azul:hover{background:var(--blue-deep)}
+
+/* Pestaña de empresas */
+.tal{padding:18px;display:grid;gap:12px;overflow-y:auto;flex:1}
+.tal .burb{background:var(--mist);border-radius:4px 16px 16px 16px;padding:12px 15px;font-size:.95rem}
+.tal .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tal textarea{min-height:110px;resize:vertical}
+.prop{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:.9rem;animation:entra .4s ease both}
+.prop .lst{font:700 .74rem var(--f-display);color:var(--ok);text-transform:uppercase;letter-spacing:.05em}
+.prop .cui{font-size:.82rem;color:var(--warn)}
+.permiso{font-size:.8rem;color:var(--muted);display:flex;gap:6px}
+[hidden]{display:none!important}
+
+.collage{position:relative;height:200px;margin-top:22px;max-width:520px}
+.collage figure{position:absolute;margin:0;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:4px solid #fff}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .f1{left:0;top:0;width:46%;height:100%}.collage .f2{left:49%;top:12%;width:30%;height:76%}.collage .f3{right:0;top:0;width:19%;height:60%}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.8rem;color:var(--muted)}
+footer p+p{margin-top:6px}
+footer a{color:var(--azul,#005293);font-weight:600}
+.aviso-priv{font-size:.74rem;color:var(--muted);margin:0;padding:0 16px 10px}
+.aviso-priv a,.seg a.priv,.hojacard a{color:#005293;font-weight:600}
+.misdatos{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem}
+.misdatos button{font:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+
+@media (max-width:980px){
+  .hero{padding:18px 0 40px}
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"intro" "panel" "extra";row-gap:18px}
+  .panel{position:static;max-height:none;min-height:0}
+  .chat{max-height:68vh;min-height:360px}
+  .collage{display:none}
+}
+@media (max-width:640px){
+  .nav .alc,.marca small{display:none}
+  .tabs button{padding:7px 10px;font-size:.8rem}
+  .intro h1{font-size:1.7rem;margin:12px 0 6px}
+  .intro .sub{display:none}
+  .historial{grid-template-columns:repeat(2,1fr)}
+  .dos,.seg .fila,.tal .fila{grid-template-columns:1fr}
+  .m{max-width:92%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#005293"/><stop offset="1" stop-color="#0F8A5F"/></linearGradient>
+  <symbol id="faro" viewBox="0 0 48 48">
+    <path d="M24 9 L46 2 L46 16 Z" fill="#F2A900" opacity=".55"/><path d="M24 9 L2 2 L2 16 Z" fill="#F2A900" opacity=".55"/>
+    <circle cx="24" cy="9" r="4.2" fill="#F2A900"/>
+    <path d="M19 14h10l3 28H16z" fill="#005293"/><path d="M18.2 22h11.6l.5 4H17.7zM17.2 31h13.6l.5 4H16.7z" fill="#D21034"/>
+    <rect x="13" y="42" width="22" height="4" rx="2" fill="#003B6F"/>
+  </symbol>
+</defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="marca"><svg class="luzlogo"><use href="#faro"/></svg><div><b>Luz</b><small>orientadora de <span class="srv">El Faro</span> · Empleo 2.0</small></div><img class="alc" src="/logos/alcaldia-panama.png" alt="Alcaldía de Panamá"></div>
+    <div class="tabs" role="tablist">
+      <button class="on" id="tabYo" role="tab" aria-selected="true">Busco empleo</button>
+      <button id="tabEmp" role="tab" aria-selected="false">Busco talento</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <span class="hola"><i></i>Hola, soy Luz</span>
+      <h1>Te acompaño <em>hasta que consigas trabajo.</em> Y después.</h1>
+      <p class="sub">Soy la orientadora de empleo de <span class="srv">El Faro</span>. Converso contigo sobre tus metas, te comparo con las vacantes reales de Empleo 2.0, te armo una ruta de cursos gratuitos y te sigo escribiendo hasta que lo logres. A las empresas solo les presento a quien está listo.</p>
+    </div>
+
+    <section class="panel" aria-label="Conversación con Luz">
+      <div class="p-head"><svg class="luzlogo"><use href="#faro"/></svg><div><b>Luz</b><small><i></i>En línea · una sola Luz para todos</small></div></div>
+
+      <!-- Personas que buscan empleo -->
+      <div id="vistaYo" style="display:contents">
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <form class="entrada" id="formChat">
+          <label class="clip" title="Subir mi hoja de vida (PDF, Word o foto)" aria-label="Subir mi hoja de vida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg><input type="file" id="archivo" accept=".pdf,.docx,.jpg,.jpeg,.png,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/webp" hidden></label>
+          <textarea id="txt" placeholder="Escríbele a Luz…" maxlength="1500" aria-label="Tu mensaje"></textarea>
+          <button class="btn" id="enviar" type="submit" aria-label="Enviar">Enviar</button>
+        </form>
+        <p class="aviso-priv">Luz usa inteligencia artificial. Lo que escribes y la hoja de vida que subas se envían a un proveedor de IA para responderte; no guardo nada tuyo salvo que me pidas que te acompañe. <a href="/privacidad/" target="_blank" rel="noopener">Cómo cuido tus datos</a></p>
+      </div>
+
+      <!-- Empresas y headhunters -->
+      <div class="tal" id="vistaEmp" hidden>
+        <div class="burb">Cuéntame qué perfil buscas. Busco entre las personas que acompaño y <b>solo te propongo a quien creo que está listo</b>. Antes de darte sus datos, le pido permiso a cada una. Si hoy no tengo a nadie, te lo digo y te aviso cuando alguien termine su ruta.</div>
+        <form id="formTal" style="display:grid;gap:10px">
+          <div class="fila"><input id="tEmp" placeholder="Empresa" required maxlength="100"><input id="tCon" placeholder="Tu nombre" maxlength="80"></div>
+          <input id="tCor" type="email" placeholder="Tu correo" required maxlength="120">
+          <textarea id="tNec" placeholder="Ej.: Buscamos técnico de soporte para Panamá Oeste, con bases de redes, que pueda empezar en enero. Turno diurno." required maxlength="2000"></textarea>
+          <button class="btn azul" type="submit" id="tBtn">Buscar con Luz</button>
+        </form>
+        <div id="talRes" style="display:grid;gap:10px"></div>
+      </div>
+    </section>
+
+    <div class="extra">
+      <div class="compromisos">
+        <h3><svg width="18" height="18"><use href="#faro"/></svg>Mis compromisos</h3>
+        <ol>
+          <li>No te recomiendo un empleo que no te conviene, aunque la empresa lo necesite.</li>
+          <li>Solo te presento a una empresa si los dos aceptan.</li>
+          <li>No presento a nadie que todavía no está listo: mi reputación depende de que salga bien.</li>
+          <li>Te digo la verdad, aunque no sea lo que quieres oír.</li>
+          <li>Te acompaño cada semana hasta que consigas trabajo, y después te pregunto si lo conservas.</li>
+        </ol>
+      </div>
+      <div class="historial" id="hist" aria-label="Historial de Luz">
+        <div><b id="hConv">—</b><span>conversaciones</span></div>
+        <div><b id="hPlan">—</b><span>rutas armadas</span></div>
+        <div><b id="hSeg">—</b><span>personas en seguimiento</span></div>
+        <div><b id="hBus">—</b><span>búsquedas de empresas</span></div>
+      </div>
+      <p class="hist-nota">Mi historial es público: así sabes qué tan bien hago mi trabajo.</p>
+      <div class="collage" aria-hidden="true">
+        <figure class="f1"><img src="/img/cursos/redes.jpg" alt=""></figure>
+        <figure class="f2"><img src="/img/cursos/electricidad.jpg" alt=""></figure>
+        <figure class="f3"><img src="/img/cursos/plomeria.jpg" alt=""></figure>
+      </div>
+    </div>
+  </div>
+</header>
+
+<footer>
+  <div class="wrap">
+    <p>Versión de demostración de Luz, la orientadora de <span class="srv">El Faro</span>, propuesta por FUNDESTEAM a la Alcaldía de Panamá. Vacantes: parte pública de Empleo 2.0 al 16 de noviembre de 2026. Cursos: Cisco Networking Academy, Microsoft Learn, INADEH y Capacítate para el Empleo. Fotos ilustrativas.</p>
+    <p>Luz sugiere; la decisión de contratar es de cada empresa. Solo guardo tus datos si me pides que te acompañe. Entrar al programa significa aceptar el seguimiento semanal de Luz y de una persona de FUNDESTEAM: quien lo desactiva sale del programa y no puede volver a entrar durante 3 meses, pero puede seguir hablando con Luz cuando quiera. Con ese permiso, FUNDESTEAM y la Alcaldía de Panamá ven tu perfil para invitarte a programas. Puedes pedirme que te borre cuando quieras (también sales del programa). En el servicio real, un orientador humano revisa los planes y las presentaciones.</p>
+    <p><a href="/privacidad/">Política de privacidad</a> · <a href="/privacidad/en/">Privacy (English)</a> · <a href="/equidad/">Prueba de equidad de Luz</a> · Responsable: FUNDESTEAM · mcastillo@fundesteam.org</p>
+  </div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chat = $('#chat'), txt = $('#txt');
+const SERVICIO = 'El Faro'; // nombre del servicio: cambiarlo aquí (y en api/_lib/marca.js)
+document.querySelectorAll('.srv').forEach(e => e.textContent = SERVICIO);
+document.title = `Habla con Luz · ${SERVICIO}`;
+const conv = [];   // {de:'luz'|'yo', texto}
+let plan = null, ocupada = false;
+let hoja = null, archivoHoja = null; // lo que Luz leyó de la hoja de vida (confirmado) y el archivo, solo en memoria
+
+// Medición sin datos personales: un identificador anónimo de este navegador y el origen del enlace (?o=sic, ?o=feria…).
+const SESION = (() => {
+  const q = new URLSearchParams(location.search);
+  const azar = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+  let id = '', origen = '';
+  try { id = localStorage.getItem('luz_sesion') || ''; origen = localStorage.getItem('luz_origen') || ''; } catch {}
+  if (!id) id = azar();
+  const o = (q.get('o') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+  if (o) origen = o;
+  try { localStorage.setItem('luz_sesion', id); if (origen) localStorage.setItem('luz_origen', origen); } catch {}
+  return { id, origen: origen || 'directo' };
+})();
+
+function abajo(){ chat.scrollTop = chat.scrollHeight; }
+function burbuja(de, texto){
+  const d = document.createElement('div'); d.className = 'm ' + de; d.textContent = texto; chat.appendChild(d); abajo(); return d;
+}
+function opciones(lista){
+  if (!lista?.length) return;
+  const o = document.createElement('div'); o.className = 'opciones';
+  lista.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+    b.onclick = () => { if (t.startsWith('📎')) { $('#archivo').click(); return; } o.remove(); mandar(t); }; o.appendChild(b); });
+  chat.appendChild(o); abajo();
+}
+function escribiendo(){
+  const d = document.createElement('div'); d.className = 'escribe'; d.innerHTML = '<i></i><i></i><i></i>'; chat.appendChild(d); abajo(); return d;
+}
+function buscando(){
+  const d = document.createElement('div'); d.className = 'buscando';
+  d.innerHTML = '<b>0</b> <span>de 498 vacantes de Empleo 2.0 revisadas</span><div class="barra"><i></i></div>';
+  chat.appendChild(d); abajo();
+  let t = 0; const id = setInterval(() => {
+    t += .25; const n = Math.min(497, Math.round(498 * (1 - Math.exp(-t / 5))));
+    d.querySelector('b').textContent = n; d.querySelector('.barra i').style.width = (n / 498 * 100) + '%';
+  }, 250);
+  return () => { clearInterval(id); d.remove(); };
+}
+function anillo(v){ if (v === null || v === undefined) return ''; return `<div class="anillo"><svg viewBox="0 0 100 100"><circle class="f" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" data-v="${v}"/></svg><b>${v}%</b></div>`; }
+function tarjeta(v, i){
+  const ini = p => parseInt(String(p.semanas).match(/\d+/)?.[0] || '99', 10);
+  const ruta = [...v.ruta].sort((a, b) => ini(a) - ini(b)).map(p => `<li><div class="s">Semanas ${esc(p.semanas)}</div><a href="${esc(p.curso.url)}" target="_blank" rel="noopener"><b>${esc(p.curso.nombre)}</b></a><div>${esc(p.que_hace)}</div><div class="meta">${esc(p.curso.proveedor)} · ${esc(p.curso.costo)}</div></li>`).join('');
+  const d = document.createElement('article'); d.className = 'vac'; d.style.animationDelay = (i * .15) + 's';
+  d.innerHTML = `<div class="vac-top"><div><h3>${esc(v.cargo)}</h3><div class="emp">${esc(v.empresa)} · ${esc(v.lugar)}</div><a class="ver" href="${esc(v.enlace)}" target="_blank" rel="noopener">Ver en Empleo 2.0 ↗</a></div>${anillo(v.ajuste)}</div>
+    <div class="vac-b">${v.por_que ? `<p>${esc(v.por_que)}</p>` : `<p>${esc(v.contrato || '')}${v.experiencia ? ' · ' + esc(v.experiencia) : ''}</p>`}
+    ${(v.tiene?.length || v.le_falta?.length) ? `<div class="dos"><div class="tiene"><h4>Ya tienes</h4><ul>${v.tiene.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="falta"><h4>Te falta</h4><ul>${v.le_falta.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
+    ${ruta ? `<ol class="ruta">${ruta}</ol>` : ''}</div>`;
+  chat.appendChild(d);
+  setTimeout(() => { const c = d.querySelector('.v'); if (!c) return; c.style.strokeDashoffset = 264 * (1 - c.dataset.v / 100); }, 300 + i * 150);
+}
+function ofrecerSeguimiento(){
+  const d = document.createElement('form'); d.className = 'seg';
+  d.innerHTML = `<h3>¿Quieres entrar al programa de acompañamiento?</h3>
+    <p style="font-size:.88rem">El programa funciona porque te acompañamos cada semana: yo y una persona de FUNDESTEAM. Entrar significa aceptar ese seguimiento. Si lo apagas, sales del programa y no podrás volver a entrar durante 3 meses, pero puedes seguir hablando con Luz cuando quieras.</p>
+    <div class="fila"><input type="text" name="n" placeholder="Tu nombre" required maxlength="60"><input type="tel" name="t" placeholder="Tu WhatsApp (ej. 6123-4567)" maxlength="20" inputmode="tel" autocomplete="tel"></div>
+    <input type="email" name="c" placeholder="Tu correo (opcional)" maxlength="120" autocomplete="email">
+    <p style="font-size:.8rem;margin:-4px 0 0;color:var(--muted)">Con tu WhatsApp te escribo para seguir tu caso. Pon al menos uno de los dos.</p>
+    ${archivoHoja ? `<label class="chk"><input type="checkbox" name="h"><span>Guarda también el archivo de mi hoja de vida con mi caso, para que Luz y FUNDESTEAM lo usen al presentarme a empresas. (Si no lo marcas, no guardo el archivo.)</span></label>` : ''}
+    <label class="chk"><input type="checkbox" name="s" required><span><b>Acepto entrar al programa y el seguimiento semanal de Luz y de una persona de FUNDESTEAM</b> (cada semana, y hasta 2 veces por semana si tengo una tarea pendiente o una entrevista). Si lo desactivo, salgo del programa y no puedo volver a entrar durante 3 meses. Eso incluye:<ul>
+      <li>guardar lo que le cuento: dónde vivo, qué estudio, qué me gusta, qué opino y cómo me va en el trabajo;</li>
+      <li>escribirme o llamarme por correo, WhatsApp o llamada para el seguimiento semanal;</li>
+      <li>proponerme a empresas que buscan a alguien como yo (mis datos solo se comparten si acepto cada presentación);</li>
+      <li>que FUNDESTEAM y la Alcaldía de Panamá vean mi perfil para invitarme a programas, cursos, ferias y encuestas.</li>
+    </ul>Puedo pedirle a Luz que me borre cuando quiera (también salgo del programa, con la misma regla de 3 meses). <a class="priv" href="/privacidad/" target="_blank" rel="noopener">Lee cómo se cuidan tus datos</a>.</span></label>
+    <label class="chk"><input type="checkbox" name="m" required><span>Tengo 18 años o más. (Por ahora Luz solo guarda casos de personas mayores de edad.)</span></label>
+    <button class="btn" type="submit">Sí, entro al programa</button>
+    <button class="btn" type="button" data-no style="background:none;color:var(--muted);border:1.5px solid var(--line);min-height:40px;font-weight:600">No, gracias</button>`;
+  // Si no acepta: Luz no guarda nada ni la inscribe en el programa ni en el seguimiento; ya tiene su plan y puede seguir orientándose.
+  d.querySelector('[data-no]').onclick = () => {
+    d.remove();
+    burbuja('luz', 'Está bien. No guardé nada tuyo y no te inscribí en el programa ni en el seguimiento. Ya tienes tu plan aquí arriba, y si quieres que te oriente sobre otra cosa, cuéntame. Si cambias de opinión sobre el programa, aquí estoy.');
+  };
+  d.onsubmit = async e => {
+    e.preventDefault();
+    const btn = d.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Guardando…';
+    if (!d.t.value.trim() && !d.c.value.trim()) { btn.disabled = false; btn.textContent = 'Sí, entro al programa'; alert('Pon tu WhatsApp o tu correo para que pueda escribirte.'); return; }
+    try {
+      const r = await fetch('/api/seguimiento', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+        nombre: d.n.value, correo: d.c.value, telefono: d.t.value, acepta: d.s.checked, mayor_de_edad: d.m.checked,
+        conversacion: conv.filter(m => m.de === 'yo').map(m => m.texto).join('\n'), plan, sesion: SESION })});
+      const j = await r.json();
+      // Veda de 3 meses: ese WhatsApp o correo salió del programa hace poco. Luz explica desde cuándo puede entrar y sigue orientando.
+      if (!r.ok && j.veda) { d.remove(); burbuja('luz', j.error); return; }
+      if (!r.ok) { const e = new Error(j.error === '__red' ? '' : j.error); e.red = j.error === '__red'; throw e; }
+      d.remove();
+      if (archivoHoja && d.h?.checked) {
+        fetch('/api/hoja', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({accion:'guardar', f: j.f, k: j.k, consiento: true, archivo: archivoHoja.b64, sesion: SESION})}).catch(() => {});
+      }
+      burbuja('luz', `Listo, ${d.n.value.split(' ')[0]}. ${j.correo_enviado ? 'Te acabo de escribir.' : 'Este es el primer mensaje que te mando:'}`);
+      const c = document.createElement('div'); c.className = 'correo'; c.innerHTML = `<div class="asunto">${esc(j.asunto)}</div>${esc(j.cuerpo)}`; chat.appendChild(c);
+      burbuja('luz', (j.seguimiento_activo ? `Ya estás en el programa. Te vuelvo a escribir ${d.t.value.trim() ? 'por WhatsApp' : 'por correo'} el ${new Date(j.proximo_seguimiento + 'T12:00').toLocaleDateString('es-PA', {weekday:'long', day:'numeric', month:'long'})}.` : 'Ya estás en el programa: muy pronto te escribo para ver cómo vas, y después cada semana.') + (j.empresas_interesadas ? ` Y ya hay ${j.empresas_interesadas} empresa(s) buscando un perfil como el tuyo: te pediré permiso antes de presentarte.` : ''));
+      const e = document.createElement('div'); e.className = 'm luz';
+      e.innerHTML = `Guarda este enlace: es solo tuyo. Con él vuelves a hablar conmigo y te reconozco. <a href="${esc(j.enlace)}">${esc(j.enlace)}</a>`;
+      chat.appendChild(e); abajo();
+      historial();
+    } catch (err) { btn.disabled = false; btn.textContent = 'Sí, entro al programa'; alert(err.message || 'No pude guardar tu seguimiento.'); }
+  };
+  chat.appendChild(d); abajo();
+}
+
+// Pide a la API con reintentos: red lenta o caída (TypeError «Failed to fetch»), tiempo agotado o error 5xx.
+// Nunca deja pasar el texto crudo del navegador.
+async function pedirApi(url, cuerpo){
+  const esperas = [0, 2500, 6000];
+  let ultimo = null;
+  for (let i = 0; i < esperas.length; i++) {
+    if (esperas[i]) await new Promise(r => setTimeout(r, esperas[i]));
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 75000);
+    try {
+      const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(cuerpo), signal: ctl.signal});
+      let j = null; try { j = await r.json(); } catch {}
+      clearTimeout(t);
+      if (r.ok && j) return {r, j};
+      if (r.status < 500 && r.status !== 429 && j) return {r, j}; // error de la persona (400...): no se reintenta
+      ultimo = {r, j: j || {}};
+    } catch { clearTimeout(t); ultimo = null; }
+  }
+  return ultimo && ultimo.j && ultimo.j.error ? ultimo : {r:{ok:false}, j:{error:'__red'}};
+}
+
+async function mandar(texto){
+  texto = texto.trim(); if (!texto || ocupada) return;
+  ocupada = true; $('#enviar').disabled = true;
+  conv.push({de:'yo', texto}); burbuja('yo', texto); txt.value = '';
+  let parar = null;
+  const dot = escribiendo();
+  // Una pregunta de Luz tarda 2 o 3 segundos; si tarda más, es que está buscando vacantes.
+  const cambio = setTimeout(() => { if (dot.isConnected) { dot.remove(); parar = buscando(); } }, 4000);
+  try {
+    const {r, j} = await pedirApi(regreso ? '/api/novedades' : '/api/luz', regreso ? {...regreso, mensajes: conv, sesion: SESION} : {mensajes: conv, hoja, sesion: SESION});
+    clearTimeout(cambio); document.querySelectorAll('.escribe').forEach(x => x.remove()); if (parar) parar();
+    if (!r.ok) { const e = new Error(j.error === '__red' ? '' : j.error); e.red = j.error === '__red'; throw e; }
+    if (regreso) {
+      conv.push({de:'luz', texto: j.texto}); burbuja('luz', j.texto); opciones(j.opciones);
+      if (j.borrado) { regreso = null; txt.disabled = true; }
+    } else if (j.accion === 'preguntar') {
+      conv.push({de:'luz', texto: j.texto}); burbuja('luz', j.texto); opciones(j.opciones);
+    } else {
+      plan = j;
+      const intro = j.lectura?.resumen ? `${j.lectura.resumen} ${j.mensaje}` : j.mensaje;
+      conv.push({de:'luz', texto: intro}); burbuja('luz', intro);
+      (j.vacantes || []).forEach(tarjeta);
+      if (j.siguiente_paso) burbuja('luz', 'Tu siguiente paso esta semana: ' + j.siguiente_paso);
+      if (j.vacantes?.length) ofrecerSeguimiento();
+      if (!hoja) ofrecerArmar();
+      ofrecerEncuesta();
+      historial();
+    }
+  } catch (err) {
+    clearTimeout(cambio); document.querySelectorAll('.escribe').forEach(x => x.remove()); if (parar) parar();
+    // Falló: no se pierde lo que escribió. Se quita ese turno del historial y el texto vuelve a la caja.
+    if (conv.length && conv[conv.length - 1].de === 'yo') conv.pop();
+    if (!txt.value) txt.value = texto;
+    burbuja('luz', (err.red || !err.message) ? 'Se me fue la señal un momento y no pude contestarte. Tu mensaje sigue en la caja: toca enviar para intentarlo de nuevo.' : err.message);
+  } finally { ocupada = false; $('#enviar').disabled = false; abajo(); }
+}
+
+// ---------- Hoja de vida ----------
+const MAX = 3 * 1024 * 1024;
+const aBase64 = blob => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = mal; r.readAsDataURL(blob); });
+// Las fotos del celular pesan mucho: se achican en el navegador (máx. 1800 px, JPEG) antes de enviarlas.
+async function achicar(file){
+  const img = await createImageBitmap(file).catch(() => null);
+  if (!img) return file;
+  const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return await new Promise(ok => c.toBlob(b => ok(b || file), 'image/jpeg', .85));
+}
+async function subirHoja(file){
+  if (!file || ocupada) return;
+  const nombre = file.name || 'archivo';
+  const ext = (nombre.split('.').pop() || '').toLowerCase();
+  const esFoto = /^image\//.test(file.type) || ['jpg','jpeg','png','webp','heic'].includes(ext);
+  if (!esFoto && !['pdf','docx'].includes(ext)) { burbuja('luz', 'Puedo leer tu hoja de vida en PDF, Word (.docx) o en foto (JPG o PNG). ¿Me la mandas en alguno de esos?'); return; }
+  if (ext === 'doc') { burbuja('luz', 'Ese Word es del formato viejo (.doc). Guárdalo como .docx o PDF, o mándame una foto, y lo leo.'); return; }
+  const blob = esFoto ? await achicar(file) : file;
+  if (blob.size > MAX) { burbuja('luz', 'Tu archivo pesa más de 3 MB. Prueba con un PDF más liviano o con una foto.'); return; }
+  ocupada = true; $('#enviar').disabled = true;
+  const yo = burbuja('yo', `📎 ${nombre}`); yo.classList.add('adj');
+  const dot = escribiendo();
+  try {
+    const b64 = await aBase64(blob);
+    const {r, j} = await pedirApi('/api/hoja', {accion: 'leer', archivo: b64, sesion: SESION});
+    dot.remove();
+    if (!r.ok) { burbuja('luz', j.error === '__red' ? 'Se me fue la señal y no pude leer tu hoja de vida. Vuelve a subirla en un momento.' : j.error); return; }
+    const l = j.lectura || {};
+    if (!l.es_hoja_de_vida) { burbuja('luz', l.confirmacion || 'No logré leer una hoja de vida en ese archivo. ¿Me mandas otra foto más clara o el PDF?'); return; }
+    archivoHoja = { b64 };
+    hoja = l;
+    conv.push({de:'yo', texto: `(Subí mi hoja de vida: ${nombre})`});
+    conv.push({de:'luz', texto: l.confirmacion}); burbuja('luz', l.confirmacion);
+    if (l.mejoras?.length) {
+      const c = document.createElement('div'); c.className = 'hojacard';
+      c.innerHTML = `<h4>${l.mejoras.length} mejoras para tu hoja de vida</h4><ol>${l.mejoras.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="nota">No guardo tu archivo: solo lo leí para conocerte (lo leyó un modelo de IA de OpenAI a través de OpenRouter). Si me pides que te acompañe, podrás decidir si lo guardo. <a href="/privacidad/" target="_blank" rel="noopener">Cómo cuido tus datos</a></div>`;
+      chat.appendChild(c); abajo();
+    }
+    opciones(['Sí, está bien', 'Corregir algo']);
+  } catch { dot.remove(); burbuja('luz', 'No pude abrir tu archivo. ¿Lo intentas de nuevo o me mandas una foto?'); }
+  finally { ocupada = false; $('#enviar').disabled = false; $('#archivo').value = ''; abajo(); }
+}
+$('#archivo').onchange = e => subirHoja(e.target.files[0]);
+
+function ofrecerArmar(){
+  const o = document.createElement('div'); o.className = 'opciones';
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = '📄 No tengo hoja de vida: ármame una';
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = 'Armándola…';
+    const {r, j} = await pedirApi('/api/hoja', {accion: 'armar', conversacion: conv.map(m => `${m.de === 'luz' ? 'Luz' : 'Persona'}: ${m.texto}`).join('\n'), lectura: plan?.lectura || {}, sesion: SESION});
+    o.remove();
+    if (!r.ok) { burbuja('luz', j.error === '__red' ? 'Se me fue la señal. Pídemela de nuevo en un momento.' : j.error); return; }
+    const url = URL.createObjectURL(new Blob([Uint8Array.from(atob(j.docx), c => c.charCodeAt(0))], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const e = document.createElement('div'); e.className = 'm luz';
+    e.innerHTML = `Te armé una hoja de vida con lo que me contaste. No inventé nada: donde falta un dato puse [corchetes] para que lo completes. ${esc(j.hoja?.consejo || '')}<br><br><a class="descarga" href="${url}" download="${esc(j.nombre_archivo)}">⬇ Descargar mi hoja de vida (Word)</a>`;
+    chat.appendChild(e); abajo();
+  };
+  o.appendChild(b); chat.appendChild(o); abajo();
+}
+function ofrecerEncuesta(){
+  const e = document.createElement('div'); e.className = 'm luz';
+  e.innerHTML = `¿Me ayudas con 1 minuto? <a style="word-break:normal" href="/encuesta/?o=${encodeURIComponent(SESION.origen)}&s=${encodeURIComponent(SESION.id.slice(0, 8))}" target="_blank" rel="noopener">Cuéntame qué te pareció</a> (es anónimo).`;
+  chat.appendChild(e); abajo();
+}
+
+$('#formChat').onsubmit = e => { e.preventDefault(); mandar(txt.value); };
+txt.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); mandar(txt.value); } });
+
+// Saludo inicial de Luz. Si la persona vuelve con su enlace personal, Luz la reconoce.
+const q = new URLSearchParams(location.search);
+let regreso = q.get('f') && q.get('k') ? {f: q.get('f'), k: q.get('k')} : null;
+function saludoNuevo(){
+  const SALUDO = `¡Hola! Soy Luz, la orientadora de ${SERVICIO}. Antes de buscarte vacantes quiero conocerte: ¿qué has estudiado o en qué has trabajado, qué te gusta hacer y qué te gustaría lograr? Si tienes tu hoja de vida, súbela con el clip 📎 (PDF, Word o foto) y la leo.`;
+  conv.push({de:'luz', texto: SALUDO}); burbuja('luz', SALUDO);
+  opciones(['📎 Subir mi hoja de vida', 'Terminé el bachillerato y busco mi primer empleo', 'Tengo experiencia pero quiero ganar más', 'Quiero aprender un oficio']);
+}
+if (regreso) {
+  const dot = escribiendo();
+  fetch('/api/novedades', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...regreso, mensajes: [], sesion: SESION})})
+    .then(async r => { const j = await r.json(); dot.remove(); if (!r.ok) { regreso = null; burbuja('luz', j.error); saludoNuevo(); return; }
+      conv.push({de:'luz', texto: j.texto}); burbuja('luz', j.texto); opciones(j.opciones); misDatos(); })
+    .catch(() => { dot.remove(); regreso = null; saludoNuevo(); });
+} else saludoNuevo();
+
+// Derechos sobre sus datos (Ley 81 de 2019): ver/descargar todo lo guardado o borrarlo, con su enlace personal.
+function misDatos(){
+  const d = document.createElement('div'); d.className = 'misdatos';
+  d.innerHTML = '<button type="button" data-a="ver">⬇ Descargar mis datos</button><button type="button" data-a="borrar">🗑 Borrar todo lo que Luz sabe de mí</button><a href="/privacidad/" target="_blank" rel="noopener" style="align-self:center">Privacidad</a>';
+  d.querySelector('[data-a=ver]').onclick = async () => {
+    const {r, j} = await pedirApi('/api/mis-datos', {...regreso, accion: 'ver'});
+    if (!r.ok) { burbuja('luz', j.error === '__red' ? 'Se me fue la señal. Inténtalo de nuevo.' : j.error); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], {type: 'application/json'})); a.download = 'mis-datos-luz.json'; a.click();
+    burbuja('luz', 'Listo: te descargué un archivo con todo lo que tengo guardado de ti.');
+  };
+  d.querySelector('[data-a=borrar]').onclick = async () => {
+    if (!confirm('¿Seguro? Se borra tu caso, tu hoja de vida si la guardaste y tu seguimiento, y sales del programa: no podrás volver a entrar durante 3 meses (solo se guarda, sin tu nombre, una huella cifrada de tu contacto para recordar esa fecha). No se puede deshacer. Puedes seguir hablando con Luz cuando quieras.')) return;
+    const {r, j} = await pedirApi('/api/mis-datos', {...regreso, accion: 'borrar', confirmo: true});
+    if (!r.ok) { burbuja('luz', j.error === '__red' ? 'Se me fue la señal. Inténtalo de nuevo.' : j.error); return; }
+    d.remove(); regreso = null; txt.disabled = true; $('#enviar').disabled = true;
+    burbuja('luz', 'Listo. Borré todo lo que sabía de ti.' + (j.veda_hasta ? ' Saliste del programa: podrás volver a entrar a partir del ' + new Date(j.veda_hasta).toLocaleDateString('es-PA', {day:'numeric', month:'long', year:'numeric'}) + '.' : '') + ' Puedes seguir hablando con Luz cuando quieras: entra de nuevo y empezamos de cero.');
+  };
+  chat.appendChild(d); abajo();
+}
+
+// Empresas
+$('#tabYo').onclick = () => { $('#tabYo').classList.add('on'); $('#tabEmp').classList.remove('on'); $('#vistaYo').style.display = 'contents'; $('#vistaEmp').hidden = true; };
+$('#tabEmp').onclick = () => { $('#tabEmp').classList.add('on'); $('#tabYo').classList.remove('on'); $('#vistaYo').style.display = 'none'; $('#vistaEmp').hidden = false; };
+$('#formTal').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('#tBtn'); btn.disabled = true; btn.textContent = 'Luz está revisando…';
+  $('#talRes').innerHTML = '';
+  try {
+    const r = await fetch('/api/talento', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({empresa: $('#tEmp').value, contacto: $('#tCon').value, correo: $('#tCor').value, necesidad: $('#tNec').value})});
+    const j = await r.json(); if (!r.ok) { const e = new Error(j.error === '__red' ? '' : j.error); e.red = j.error === '__red'; throw e; }
+    let h = `<div class="burb">${esc(j.mensaje)}</div>`;
+    (j.propuestas || []).forEach(p => { h += `<div class="prop"><span class="lst">Lista ${esc(p.listo)}</span><b>${esc(p.perfil)}</b><span>${esc(p.por_que)}</span>${p.cuidado ? `<span class="cui">Ten en cuenta: ${esc(p.cuidado)}</span>` : ''}</div>`; });
+    if (j.propuestas?.length) h += `<p class="permiso">🔒 Ahora le pido permiso a cada persona. Si acepta, te escribo con sus datos.</p>`;
+    $('#talRes').innerHTML = h; historial();
+  } catch (err) { $('#talRes').innerHTML = `<div class="burb">${esc(err.message || 'No pude revisar tu búsqueda.')}</div>`; }
+  finally { btn.disabled = false; btn.textContent = 'Buscar con Luz'; }
+};
+
+async function historial(){
+  try {
+    const h = await (await fetch('/api/historial')).json();
+    $('#hConv').textContent = h.conversaciones; $('#hPlan').textContent = h.planes; $('#hSeg').textContent = h.en_seguimiento; $('#hBus').textContent = h.busquedas_de_empresas;
+  } catch {}
+}
+historial();
+</script>
+</body>
+</html>

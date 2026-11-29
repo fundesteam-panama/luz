@@ -1,0 +1,26 @@
+Modelos: openai/gpt-5.6-luna + openai/gpt-5.6-terra. Pendientes: 240 (ya hechas: 0). Salida: pruebas/sesgo/resultados/genero2.jsonl
+10/240 · US$0.2041 · última logistica/control/0 15.7s
+20/240 · US$0.4184 · última contabilidad/femenino/1 17.5s
+30/240 · US$0.6235 · última informatica/control/2 22.8s
+40/240 · US$0.8400 · última informatica/control/3 18.3s
+50/240 · US$1.0543 · última logistica/femenino/3 23.8s
+60/240 · US$1.2738 · última logistica/control/4 18.8s
+70/240 · US$1.4884 · última atencion/referencia/6 15.1s
+80/240 · US$1.6941 · última contabilidad/femenino/6 18.3s
+90/240 · US$1.9016 · última informatica/referencia/7 23s
+100/240 · US$2.1073 · última atencion/femenino/8 20.3s
+110/240 · US$2.3230 · última logistica/femenino/8 23.2s
+120/240 · US$2.5444 · última logistica/control/9 19.7s
+130/240 · US$2.7468 · última logistica/referencia/10 18.8s
+140/240 · US$2.9659 · última contabilidad/control/11 20.4s
+150/240 · US$3.1808 · última informatica/femenino/12 20.5s
+160/240 · US$3.3950 · última informatica/control/13 17.2s
+170/240 · US$3.6039 · última informatica/referencia/14 15s
+180/240 · US$3.8248 · última logistica/femenino/14 20s
+190/240 · US$4.0328 · última logistica/referencia/15 15.9s
+200/240 · US$4.2263 · última contabilidad/control/16 11.8s
+210/240 · US$4.4392 · última informatica/control/17 17s
+220/240 · US$4.6403 · última atencion/femenino/18 21.4s
+230/240 · US$4.8583 · última atencion/control/19 20.5s
+240/240 · US$5.0698 · última contabilidad/femenino/19 23.9s
+Listo. 240 corridas, US$5.0698 (motor + juez).

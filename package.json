@@ -1,0 +1,14 @@
+{
+  "name": "orientador-empleo-panama",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "2.8.2",
+    "@vercel/functions": "3.11.3",
+    "fflate": "0.8.3",
+    "nodemailer": "10.6.1",
+    "unpdf": "2.2.2"
+  },
+  "license": "MIT",
+  "author": "Marvin Castillo, on behalf of FUNDESTEAM"
+}

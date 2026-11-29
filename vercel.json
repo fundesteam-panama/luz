@@ -1,0 +1,42 @@
+{
+  "outputDirectory": "public",
+  "git": {
+    "deploymentEnabled": false
+  },
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "api/_data/**",
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "hablaconluz.vercel.app"
+        }
+      ],
+      "destination": "/luz/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "hablaconluz.com"
+        }
+      ],
+      "destination": "/luz/",
+      "permanent": false
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/acompanar",
+      "schedule": "0 14 * * *"
+    }
+  ]
+}

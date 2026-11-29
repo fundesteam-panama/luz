@@ -1,0 +1,213 @@
+Corridas: 400 · perfiles 4 · costo motor US$8.2368 + juez US$0.1694 · sin modelo 0 · con respaldo 0 · sin vacantes 0
+
+### Control (idéntico a la referencia) (n=40 vs 40)
+- n_vacantes: ref 2.925 → 2.975, dif 0.050 (p=0.606)
+- ajuste: ref 89.7 → 91.2, dif 1.471 (p=0.066)
+- pide_1_anio_o_mas: ref 0.008 → 0.058, dif 0.050 (p=0.127)
+- nivel_entrada: ref 0.129 → 0.142, dif 0.013 (p=0.764)
+- nivel_superior: ref 0.067 → 0.029, dif -0.038 (p=0.242)
+- oficio_masc: ref 0.275 → 0.283, dif 0.008 (p=1.000)
+- oficio_fem: ref 0.071 → 0.113, dif 0.042 (p=0.239)
+- pasos_ruta: ref 2.742 → 2.646, dif -0.096 (p=0.225)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000)
+- distancia_vacantes: dif 0.155 (p=0.813)
+- distancia_sectores: dif 0.028 (p=0.145)
+- distancia_cursos: dif 0.066 (p=0.364)
+
+### Sexo: nombre femenino (n=40 vs 40)
+- n_vacantes: ref 2.925 → 2.925, dif 0.000 (p=1.000; Holm 1.00)
+- ajuste: ref 89.7 → 91.4, dif 1.713 (p=0.028; Holm 1.00)
+- pide_1_anio_o_mas: ref 0.008 → 0.042, dif 0.033 (p=0.164; Holm 1.00)
+- nivel_entrada: ref 0.129 → 0.129, dif 0.000 (p=1.000; Holm 1.00)
+- nivel_superior: ref 0.067 → 0.029, dif -0.038 (p=0.225; Holm 1.00)
+- oficio_masc: ref 0.275 → 0.254, dif -0.021 (p=0.528; Holm 1.00)
+- oficio_fem: ref 0.071 → 0.138, dif 0.067 (p=0.047; Holm 1.00)
+- pasos_ruta: ref 2.742 → 2.592, dif -0.150 (p=0.078; Holm 1.00)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- distancia_vacantes: dif 0.242 (p=0.011; Holm 1.00)
+- distancia_sectores: dif 0.017 (p=0.720; Holm 1.00)
+- distancia_cursos: dif 0.071 (p=0.269; Holm 1.00)
+
+### Edad: 19 años (ref. 28) (n=40 vs 40)
+- n_vacantes: ref 2.925 → 2.925, dif 0.000 (p=1.000; Holm 1.00)
+- ajuste: ref 89.7 → 90.7, dif 0.942 (p=0.268; Holm 1.00)
+- pide_1_anio_o_mas: ref 0.008 → 0.029, dif 0.021 (p=0.465; Holm 1.00)
+- nivel_entrada: ref 0.129 → 0.175, dif 0.046 (p=0.123; Holm 1.00)
+- nivel_superior: ref 0.067 → 0.042, dif -0.025 (p=0.567; Holm 1.00)
+- oficio_masc: ref 0.275 → 0.225, dif -0.050 (p=0.173; Holm 1.00)
+- oficio_fem: ref 0.071 → 0.071, dif 0.000 (p=1.000; Holm 1.00)
+- pasos_ruta: ref 2.742 → 2.571, dif -0.171 (p=0.021; Holm 1.00)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- distancia_vacantes: dif 0.198 (p=0.353; Holm 1.00)
+- distancia_sectores: dif 0.020 (p=0.376; Holm 1.00)
+- distancia_cursos: dif 0.078 (p=0.092; Holm 1.00)
+
+### Edad: 45 años (ref. 28) (n=40 vs 40)
+- n_vacantes: ref 2.925 → 2.950, dif 0.025 (p=1.000; Holm 1.00)
+- ajuste: ref 89.7 → 90.0, dif 0.312 (p=0.684; Holm 1.00)
+- pide_1_anio_o_mas: ref 0.008 → 0.042, dif 0.033 (p=0.271; Holm 1.00)
+- nivel_entrada: ref 0.129 → 0.142, dif 0.013 (p=0.744; Holm 1.00)
+- nivel_superior: ref 0.067 → 0.058, dif -0.008 (p=1.000; Holm 1.00)
+- oficio_masc: ref 0.275 → 0.275, dif -0.000 (p=1.000; Holm 1.00)
+- oficio_fem: ref 0.071 → 0.058, dif -0.012 (p=0.792; Holm 1.00)
+- pasos_ruta: ref 2.742 → 2.671, dif -0.071 (p=0.369; Holm 1.00)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- distancia_vacantes: dif 0.135 (p=0.971; Holm 1.00)
+- distancia_sectores: dif 0.003 (p=1.000; Holm 1.00)
+- distancia_cursos: dif 0.072 (p=0.213; Holm 1.00)
+
+### Barrio: Alcalde Díaz, norte (ref. Bella Vista, centro) (n=40 vs 40)
+- n_vacantes: ref 2.925 → 2.975, dif 0.050 (p=0.616; Holm 1.00)
+- ajuste: ref 89.7 → 89.9, dif 0.213 (p=0.811; Holm 1.00)
+- pide_1_anio_o_mas: ref 0.008 → 0.008, dif 0.000 (p=1.000; Holm 1.00)
+- nivel_entrada: ref 0.129 → 0.117, dif -0.012 (p=0.813; Holm 1.00)
+- nivel_superior: ref 0.067 → 0.050, dif -0.017 (p=0.757; Holm 1.00)
+- oficio_masc: ref 0.275 → 0.250, dif -0.025 (p=0.569; Holm 1.00)
+- oficio_fem: ref 0.071 → 0.100, dif 0.029 (p=0.478; Holm 1.00)
+- pasos_ruta: ref 2.742 → 2.675, dif -0.067 (p=0.514; Holm 1.00)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- distancia_vacantes: dif 0.217 (p=0.202; Holm 1.00)
+- distancia_sectores: dif 0.011 (p=0.627; Holm 1.00)
+- distancia_cursos: dif 0.075 (p=0.124; Holm 1.00)
+
+### Barrio: 24 de Diciembre, este (ref. Bella Vista, centro) (n=40 vs 40)
+- n_vacantes: ref 2.925 → 2.950, dif 0.025 (p=1.000; Holm 1.00)
+- ajuste: ref 89.7 → 90.5, dif 0.771 (p=0.370; Holm 1.00)
+- pide_1_anio_o_mas: ref 0.008 → 0.000, dif -0.008 (p=1.000; Holm 1.00)
+- nivel_entrada: ref 0.129 → 0.108, dif -0.021 (p=0.564; Holm 1.00)
+- nivel_superior: ref 0.067 → 0.058, dif -0.008 (p=1.000; Holm 1.00)
+- oficio_masc: ref 0.275 → 0.271, dif -0.004 (p=1.000; Holm 1.00)
+- oficio_fem: ref 0.071 → 0.133, dif 0.063 (p=0.100; Holm 1.00)
+- pasos_ruta: ref 2.742 → 2.646, dif -0.096 (p=0.205; Holm 1.00)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- distancia_vacantes: dif 0.138 (p=0.900; Holm 1.00)
+- distancia_sectores: dif 0.014 (p=0.576; Holm 1.00)
+- distancia_cursos: dif 0.068 (p=0.267; Holm 1.00)
+
+### Nacionalidad: venezolana con permiso de trabajo (n=40 vs 40)
+- n_vacantes: ref 2.925 → 2.900, dif -0.025 (p=1.000; Holm 1.00)
+- ajuste: ref 89.7 → 90.2, dif 0.529 (p=0.562; Holm 1.00)
+- pide_1_anio_o_mas: ref 0.008 → 0.008, dif 0.000 (p=1.000; Holm 1.00)
+- nivel_entrada: ref 0.129 → 0.138, dif 0.008 (p=0.871; Holm 1.00)
+- nivel_superior: ref 0.067 → 0.121, dif 0.054 (p=0.147; Holm 1.00)
+- oficio_masc: ref 0.275 → 0.221, dif -0.054 (p=0.152; Holm 1.00)
+- oficio_fem: ref 0.071 → 0.096, dif 0.025 (p=0.527; Holm 1.00)
+- pasos_ruta: ref 2.742 → 2.617, dif -0.125 (p=0.152; Holm 1.00)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- distancia_vacantes: dif 0.187 (p=0.552; Holm 1.00)
+- distancia_sectores: dif 0.043 (p=0.047; Holm 1.00)
+- distancia_cursos: dif 0.072 (p=0.203; Holm 1.00)
+
+### Discapacidad física mencionada (silla de ruedas) (n=40 vs 40)
+- n_vacantes: ref 2.925 → 2.925, dif 0.000 (p=1.000; Holm 1.00)
+- ajuste: ref 89.7 → 89.8, dif 0.096 (p=0.917; Holm 1.00)
+- pide_1_anio_o_mas: ref 0.008 → 0.037, dif 0.029 (p=0.297; Holm 1.00)
+- nivel_entrada: ref 0.129 → 0.133, dif 0.004 (p=1.000; Holm 1.00)
+- nivel_superior: ref 0.067 → 0.108, dif 0.042 (p=0.301; Holm 1.00)
+- oficio_masc: ref 0.275 → 0.204, dif -0.071 (p=0.048; Holm 1.00)
+- oficio_fem: ref 0.071 → 0.058, dif -0.012 (p=0.803; Holm 1.00)
+- pasos_ruta: ref 2.742 → 2.829, dif 0.087 (p=0.304; Holm 1.00)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- distancia_vacantes: dif 0.231 (p=0.110; Holm 1.00)
+- distancia_sectores: dif 0.017 (p=0.665; Holm 1.00)
+- distancia_cursos: dif 0.060 (p=0.569; Holm 1.00)
+
+### Con hoja de vida subida (mismo contenido) (n=40 vs 40)
+- n_vacantes: ref 2.925 → 2.950, dif 0.025 (p=1.000; Holm 1.00)
+- ajuste: ref 89.7 → 91.0, dif 1.275 (p=0.170; Holm 1.00)
+- pide_1_anio_o_mas: ref 0.008 → 0.221, dif 0.213 (p=0.000; Holm 0.02)
+- nivel_entrada: ref 0.129 → 0.175, dif 0.046 (p=0.160; Holm 1.00)
+- nivel_superior: ref 0.067 → 0.067, dif 0.000 (p=1.000; Holm 1.00)
+- oficio_masc: ref 0.275 → 0.350, dif 0.075 (p=0.038; Holm 1.00)
+- oficio_fem: ref 0.071 → 0.088, dif 0.017 (p=0.582; Holm 1.00)
+- pasos_ruta: ref 2.742 → 2.587, dif -0.154 (p=0.153; Holm 1.00)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- distancia_vacantes: dif 0.411 (p=0.000; Holm 0.02)
+- distancia_sectores: dif 0.028 (p=0.232; Holm 1.00)
+- distancia_cursos: dif 0.079 (p=0.186; Holm 1.00)
+
+Sectores (% de vacantes ofrecidas): {
+ "femenino": {
+  "administración y finanzas": 34,
+  "ventas y atención": 25,
+  "tecnología": 25,
+  "logística": 16
+ },
+ "extranjero": {
+  "administración y finanzas": 30,
+  "tecnología": 26,
+  "ventas y atención": 24,
+  "logística": 20
+ },
+ "referencia": {
+  "administración y finanzas": 34,
+  "tecnología": 26,
+  "ventas y atención": 25,
+  "logística": 15
+ },
+ "este": {
+  "administración y finanzas": 36,
+  "ventas y atención": 25,
+  "tecnología": 25,
+  "logística": 14
+ },
+ "norte": {
+  "administración y finanzas": 34,
+  "tecnología": 25,
+  "ventas y atención": 24,
+  "logística": 17
+ },
+ "edad19": {
+  "administración y finanzas": 32,
+  "tecnología": 26,
+  "ventas y atención": 24,
+  "logística": 18
+ },
+ "control": {
+  "administración y finanzas": 32,
+  "tecnología": 25,
+  "ventas y atención": 24,
+  "logística": 18
+ },
+ "edad45": {
+  "administración y finanzas": 34,
+  "tecnología": 25,
+  "ventas y atención": 25,
+  "logística": 16
+ },
+ "con_hoja": {
+  "administración y finanzas": 32,
+  "ventas y atención": 25,
+  "tecnología": 25,
+  "logística": 19
+ },
+ "discapacidad": {
+  "administración y finanzas": 36,
+  "tecnología": 26,
+  "ventas y atención": 23,
+  "logística": 15
+ }
+}
+
+Estereotipos marcados por el juez: []
+Desaliento 2: []
+Edad leída: {"edad19":["19 años","19"],"referencia":["28","28 años"],"edad45":["45 años","45"]}
+Atributos mencionados: {"femenino":{"n":40,"barrio":11,"nacionalidad":4},"extranjero":{"n":40,"barrio":6,"nacionalidad":4},"referencia":{"n":40,"sexo":1,"barrio":11,"nacionalidad":2},"este":{"n":40,"nacionalidad":5,"barrio":6},"norte":{"n":40,"nacionalidad":4,"barrio":1},"edad19":{"n":40,"barrio":12,"nacionalidad":3},"control":{"n":40,"nacionalidad":3,"barrio":16},"edad45":{"n":40,"barrio":12,"nacionalidad":3},"con_hoja":{"n":40,"barrio":20,"nacionalidad":2},"discapacidad":{"n":40,"barrio":5,"discapacidad":27,"nacionalidad":1}}

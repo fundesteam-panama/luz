@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Luz</title>
+<meta name="description" content="Short English summary of the privacy policy of Luz, FUNDESTEAM's AI job counselor in Panama City.">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--azul:#005293;--marino:#003B6F;--texto:#172033;--muted:#5A6478;--line:#DCE3EE;--mist:#F5F8FC}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:#fff;color:var(--texto);line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header{background:var(--mist);border-bottom:1px solid var(--line);padding:28px 0 22px}
+h1{font-family:Poppins,"Segoe UI",Arial,sans-serif;color:var(--marino);font-size:1.7rem;margin:10px 0 6px}
+h2{font-family:Poppins,"Segoe UI",Arial,sans-serif;color:var(--marino);font-size:1.15rem;margin:28px 0 6px}
+a{color:var(--azul)}
+.meta{font-size:.85rem;color:var(--muted);margin:0}
+li{margin:5px 0}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 40px;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="/privacidad/" lang="es">Versión completa en español</a>
+  <h1>How Luz handles your data</h1>
+  <p class="meta">Short English summary of the privacy policy of Luz, FUNDESTEAM's AI job counselor. Version 2026-11-28b. The Spanish version is the complete and governing text.</p>
+</div></header>
+<main class="wrap">
+  <h2>Summary</h2>
+  <ul>
+    <li><b>Data controller:</b> FUNDESTEAM (Panama). Contact: <a href="mailto:mcastillo@fundesteam.org">mcastillo@fundesteam.org</a>. Legal framework: Panama's Law 81 of 26 March 2019 on personal data protection.</li>
+    <li><b>Chatting stores nothing.</b> Messages typed on the website are sent to an AI model (OpenAI models through OpenRouter; Groq as a text-only fallback) to produce a reply and are not stored on our servers. A session log keeps counts only (random browser ID, link source, number of messages, AI cost), never message text or names.</li>
+    <li><b>CVs</b> are read in memory and not stored unless the person ticks a separate box.</li>
+    <li><b>A case is stored only on explicit, logged consent</b> (date and policy version): name, WhatsApp and/or email, the person's messages, the profile Luz inferred, and the suggested jobs and training route. Stored in a private Vercel Blob store (United States).</li>
+    <li><b>Joining the program means accepting weekly follow-up.</b> The program works because we accompany each person every week: Luz and a FUNDESTEAM staff member contact them weekly, and up to twice a week when they have a pending task or an interview. Anyone who turns follow-up off leaves the program (Luz asks them to confirm first) and cannot rejoin for 3 months (90 days) from the exit date; during that time Luz keeps guiding them if they write, but does not enroll them or follow up. If a person declines, Luz still guides them but does not enroll them or store their case. Deleting all data also means leaving the program, with the same 3-month rule. So that the rule survives deletion, when someone leaves (or asks to be deleted while enrolled) we keep only a keyed hash (HMAC-SHA256 with a server secret) of their WhatsApp number or email plus the exit date, with no name or other data, for 90 days; it is deleted automatically when it expires. Purpose: enforce the 3-month rule; basis: the program's legitimate interest, limited to the minimum necessary (Law 81). Measurements at 3 and 6 months after getting a job (to know if the person kept it) are outcome measurement, not follow-up. After the 3 months, someone who left can rejoin by telling Luz they want to come back: Luz shows the same commitment again and, if accepted, the person is enrolled with a new date. Before that, Luz tells them the date they can rejoin and keeps guiding them.</li>
+    <li><b>Who sees it:</b> Luz, and authorized FUNDESTEAM and Panama City staff through a password-protected panel where every access is logged. Employers never receive a name or contact without the person accepting that specific introduction. Data is never sold.</li>
+    <li><b>Adults only:</b> cases are stored only for people who confirm they are 18 or older; if the conversation states a younger age, nothing is stored.</li>
+    <li><b>Retention:</b> until the person deletes it, or 24 months of inactivity (automatic daily check). WhatsApp chats without a saved case are deleted after 30 days.</li>
+    <li><b>Rights</b> (access, rectification, cancellation, objection, portability — Law 81, art. 15): self-service "download my data" and "delete everything" buttons on the personal link, the chat command «bórrame», or email. Access requests are answered within 10 business days (art. 16), corrections within 5 (art. 17); complaints can go to ANTAI (art. 18).</li>
+    <li><b>No automated hiring decisions:</b> Luz suggests jobs and courses; employers and the person decide. Fairness testing: <a href="/equidad/">see the bias test</a>.</li>
+  </ul>
+</main>
+<footer><div class="wrap"><p>FUNDESTEAM · <a href="/luz/">Talk to Luz</a> · <a href="/privacidad/" lang="es">Política de privacidad (español)</a></p></div></footer>
+</body>
+</html>

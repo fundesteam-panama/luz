@@ -1,0 +1,34 @@
+# Public copy: this workflow runs only when triggered by hand and needs the repository secrets VERCEL_TOKEN,
+# VERCEL_ORG_ID and VERCEL_PROJECT_ID (names only; the values are not in this repository).
+# Vista previa: compila en GitHub y publica en Vercel SIN tocar producción (opción B).
+# En Vercel, el entorno Preview tiene LUZ_PREFIJO=prueba-preview/: todo lo que escribe queda aparte de los datos reales.
+# Corre con cada push a una rama que no sea main (main publica a producción con publicar-vercel.yml).
+name: Vista previa en Vercel (compilada en GitHub)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  vista-previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Instalar la CLI de Vercel
+        run: npm install --global vercel@latest
+      - name: Traer la configuración del proyecto (preview)
+        run: vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+      - name: Compilar en GitHub
+        run: vercel build --token="$VERCEL_TOKEN"
+      - name: Publicar la vista previa (sin compilar allá)
+        run: |
+          URL=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN")
+          echo "Vista previa: $URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "$URL"

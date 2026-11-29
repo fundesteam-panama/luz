@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel de Luz · El Faro</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --blue:#005293; --blue-deep:#003B6F; --blue-soft:#E8F1FA; --blue-mid:#2E78C7;
+  --red:#D21034; --amber-soft:#FFF6DB; --ok:#0F8A5F; --ok-soft:#E5F5EE; --warn:#B45309; --warn-soft:#FEF3E2;
+  --ink:#172033; --muted:#5A6478; --line:#E4E9F0; --paper:#FFFFFF; --mist:#F5F8FC;
+  --f-display:Poppins,"Segoe UI",Arial,sans-serif; --f-body:Inter,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);margin:0;color:var(--blue-deep)}
+p{margin:0} button,input,select{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.nav b{font:800 1.15rem var(--f-display);color:var(--blue-deep)}
+.nav small{display:block;font-size:.75rem;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--blue);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.6}
+.entrar{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:12px}
+input,select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--blue-mid)}
+.err{color:var(--red);font-size:.88rem;min-height:1.2em}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.cifras div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.cifras b{display:block;font:800 1.6rem var(--f-display);color:var(--blue-deep)}
+.cifras span{font-size:.8rem;color:var(--muted)}
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:14px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;padding-bottom:40px}
+.p{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;min-width:0}
+.p .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.p h3{font-size:1.02rem}
+.p .sub{font-size:.82rem;color:var(--muted)}
+.p .res{font-size:.88rem}
+.estado{font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.estado.buscando{background:var(--warn-soft);color:var(--warn)}
+.estado.empleado{background:var(--ok-soft);color:var(--ok)}
+.estado.estudiando{background:var(--blue-soft);color:var(--blue)}
+.p dl{display:grid;grid-template-columns:88px 1fr;gap:4px 8px;margin:0;font-size:.84rem}
+.p dt{color:var(--muted)} .p dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips i{font-style:normal;background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:.78rem}
+.op{font-size:.84rem;border-left:3px solid var(--amber-soft);padding-left:8px;color:var(--ink)}
+.vacio{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+.nota{font-size:.8rem;color:var(--muted);margin:-6px 0 14px}
+@media (max-width:760px){
+  .cifras{grid-template-columns:repeat(2,1fr)}
+  .filtros{grid-template-columns:1fr 1fr}
+  .filtros input{grid-column:1/-1}
+  .lista{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <div><b>Panel de Luz</b><small id="inst">FUNDESTEAM · Alcaldía de Panamá</small></div>
+  <button class="btn sec" id="salir" hidden>Salir</button>
+</div></nav>
+
+<form class="entrar" id="formEntrar">
+  <h2>Entrar al panel</h2>
+  <p class="sub" style="font-size:.88rem;color:var(--muted)">Perfiles de las personas que le dieron a Luz permiso amplio para conocerlas y para que FUNDESTEAM y la Alcaldía les escriban. Cada consulta queda registrada.</p>
+  <input type="password" id="clave" placeholder="Clave de tu institución" required autocomplete="current-password">
+  <button class="btn" id="bEntrar">Entrar</button>
+  <div class="err" id="err"></div>
+</form>
+
+<main class="wrap" id="panel" hidden>
+  <div class="cifras">
+    <div><b id="cTot">0</b><span>personas que Luz conoce</span></div>
+    <div><b id="cBus">0</b><span>buscando empleo</span></div>
+    <div><b id="cEmp">0</b><span>ya consiguieron trabajo</span></div>
+    <div><b id="cZon">0</b><span>zonas distintas</span></div>
+  </div>
+  <div class="filtros">
+    <input type="search" id="fTxt" placeholder="Buscar: interés, habilidad, meta, opinión… (ej. electricidad)">
+    <select id="fZona"><option value="">Todas las zonas</option></select>
+    <select id="fEst"><option value="">Todos</option><option value="buscando">Buscando</option><option value="empleado">Con trabajo</option><option value="estudiando">Estudiando</option></select>
+    <button class="btn" id="bCsv" type="button">Descargar Excel (CSV)</button>
+  </div>
+  <p class="nota" id="nota"></p>
+  <div class="lista" id="lista"></div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const ESTADO = {buscando:'Buscando', empleado:'Con trabajo', estudiando:'Estudiando'};
+let perfiles = [];
+
+function guardarClave(c){ try { sessionStorage.setItem('luzPanel', c); } catch {} }
+function leerClave(){ try { return sessionStorage.getItem('luzPanel') || ''; } catch { return ''; } }
+
+async function cargar(clave){
+  $('#bEntrar').disabled = true; $('#err').textContent = '';
+  try {
+    const r = await fetch('/api/panel', {headers: {'x-clave': clave}});
+    const j = await r.json(); if (!r.ok) throw new Error(j.error);
+    guardarClave(clave); perfiles = j.perfiles;
+    $('#inst').textContent = 'Entraste como ' + j.institucion;
+    $('#formEntrar').hidden = true; $('#panel').hidden = false; $('#salir').hidden = false;
+    const zonas = [...new Set(perfiles.map(p => p.zona).filter(Boolean))].sort();
+    $('#fZona').innerHTML = '<option value="">Todas las zonas</option>' + zonas.map(z => `<option>${esc(z)}</option>`).join('');
+    $('#cTot').textContent = perfiles.length;
+    $('#cBus').textContent = perfiles.filter(p => (p.empleo?.estado || 'buscando') === 'buscando').length;
+    $('#cEmp').textContent = perfiles.filter(p => p.empleo?.estado === 'empleado').length;
+    $('#cZon').textContent = zonas.length;
+    pintar();
+  } catch (e) { $('#err').textContent = e.message || 'No pude entrar.'; guardarClave(''); }
+  finally { $('#bEntrar').disabled = false; }
+}
+
+function filtrados(){
+  const t = norm($('#fTxt').value), z = $('#fZona').value, e = $('#fEst').value;
+  return perfiles.filter(p => (!z || p.zona === z) && (!e || (p.empleo?.estado || 'buscando') === e) &&
+    (!t || norm([p.nombre, p.resumen, p.estudios, ...p.intereses, ...p.habilidades, ...p.metas, ...p.opiniones, ...p.experiencia, p.empleo?.donde, p.empleo?.cargo].join(' ')).includes(t)));
+}
+
+const chips = l => l?.length ? `<div class="chips">${l.map(x => `<i>${esc(x)}</i>`).join('')}</div>` : '—';
+function pintar(){
+  const l = filtrados();
+  $('#nota').textContent = `${l.length} de ${perfiles.length} personas`;
+  if (!l.length) { $('#lista').innerHTML = `<div class="vacio">${perfiles.length ? 'Nadie coincide con ese filtro.' : 'Todavía nadie le ha dado permiso a Luz. Los perfiles aparecen aquí cuando alguien acepta que Luz lo acompañe.'}</div>`; return; }
+  $('#lista').innerHTML = l.map(p => {
+    const est = p.empleo?.estado || 'buscando';
+    const trabajo = est === 'empleado' ? `${esc(p.empleo.cargo || 'Empleado')}${p.empleo.donde ? ' en ' + esc(p.empleo.donde) : ''}${p.empleo.desde ? ' · desde ' + esc(p.empleo.desde) : ''}` : '';
+    return `<article class="p">
+      <div class="top"><div><h3>${esc(p.nombre)}</h3><div class="sub">${esc([p.zona, p.edad && p.edad + ' años'].filter(Boolean).join(' · ') || 'Zona sin dato')}</div></div><span class="estado ${est}">${ESTADO[est] || est}</span></div>
+      ${p.resumen ? `<p class="res">${esc(p.resumen)}</p>` : ''}
+      <dl>
+        ${trabajo ? `<dt>Trabaja</dt><dd>${trabajo}</dd>` : ''}
+        <dt>Contacto</dt><dd>${esc(p.correo)}${p.telefono ? ' · ' + esc(p.telefono) : ''}</dd>
+        ${p.estudios ? `<dt>Estudios</dt><dd>${esc(p.estudios)}</dd>` : ''}
+        <dt>Le gusta</dt><dd>${chips(p.intereses)}</dd>
+        <dt>Sabe</dt><dd>${chips(p.habilidades)}</dd>
+        <dt>Quiere</dt><dd>${chips(p.metas)}</dd>
+        ${p.condiciones.length ? `<dt>Condiciones</dt><dd>${chips(p.condiciones)}</dd>` : ''}
+        ${p.vacantes.length ? `<dt>Vacantes</dt><dd>${p.vacantes.map(esc).join('<br>')}</dd>` : ''}
+      </dl>
+      ${p.opiniones.map(o => `<p class="op">«${esc(o)}»</p>`).join('')}
+      <div class="sub">Conversaciones con Luz: ${p.charlas} · última: ${esc((p.actualizado || '').slice(0, 10))}</div>
+    </article>`;
+  }).join('');
+}
+
+function csv(){
+  const col = ['nombre','correo','telefono','zona','edad','estudios','estado','cargo','empresa','desde','intereses','habilidades','metas','condiciones','opiniones','resumen','creado','actualizado'];
+  const fila = p => [p.nombre, p.correo, p.telefono, p.zona, p.edad, p.estudios, p.empleo?.estado || 'buscando', p.empleo?.cargo, p.empleo?.donde, p.empleo?.desde,
+    p.intereses.join('; '), p.habilidades.join('; '), p.metas.join('; '), p.condiciones.join('; '), p.opiniones.join(' | '), p.resumen, (p.creado || '').slice(0, 10), (p.actualizado || '').slice(0, 10)];
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const texto = '﻿' + [col, ...filtrados().map(fila)].map(r => r.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([texto], {type: 'text/csv;charset=utf-8'}));
+  a.download = `luz-perfiles-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+}
+
+$('#formEntrar').onsubmit = e => { e.preventDefault(); cargar($('#clave').value.trim()); };
+$('#salir').onclick = () => { guardarClave(''); location.reload(); };
+['#fTxt', '#fZona', '#fEst'].forEach(s => $(s).addEventListener('input', pintar));
+$('#bCsv').onclick = csv;
+const c = leerClave(); if (c) cargar(c);
+</script>
+</body>
+</html>

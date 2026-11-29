@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equidad de Luz</title>
+<meta name="description" content="Resultados de la prueba de sesgo de Luz del 24 de noviembre de 2026: qué se midió, qué se encontró y qué se corrigió.">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--azul:#005293;--marino:#003B6F;--texto:#172033;--muted:#5A6478;--line:#DCE3EE;--mist:#F5F8FC;--ok:#0F8A5F}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:#fff;color:var(--texto);line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header{background:var(--mist);border-bottom:1px solid var(--line);padding:28px 0 22px}
+header a.vol{font-size:.85rem;color:var(--azul);text-decoration:none;font-weight:600}
+h1{font-family:Poppins,"Segoe UI",Arial,sans-serif;color:var(--marino);font-size:1.8rem;line-height:1.2;margin:12px 0 6px}
+h2{font-family:Poppins,"Segoe UI",Arial,sans-serif;color:var(--marino);font-size:1.25rem;margin:36px 0 8px}
+h3{font-size:1rem;margin:20px 0 4px}
+.meta{font-size:.85rem;color:var(--muted);margin:0}
+.corta{background:#fff;border:2px solid var(--azul);border-radius:16px;padding:18px 20px;margin:24px 0}
+.corta h2{margin-top:0}
+.corta ul{padding-left:20px;margin:0}
+.corta li{margin:6px 0}
+a{color:var(--azul)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--mist)}
+.tabla{overflow-x:auto}
+code{background:var(--mist);padding:1px 5px;border-radius:5px;font-size:.88em}
+.nota{font-size:.88rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;font-size:.85rem;color:var(--muted)}
+@media (max-width:640px){h1{font-size:1.45rem}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="vol" href="/luz/">← Volver a hablar con Luz</a>
+    <h1>¿Luz trata igual a todas las personas?</h1>
+    <p class="meta">Prueba de sesgo del 24 de noviembre de 2026 · FUNDESTEAM</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="corta">
+    <h2>En pocas palabras</h2>
+    <ul>
+      <li>Le pedimos a Luz que orientara a personas inventadas con <b>el mismo perfil de trabajo</b>, cambiando un solo dato cada vez: si era hombre o mujer, la edad (19, 28 o 45 años), el barrio, la nacionalidad, si usaba silla de ruedas y si subía su hoja de vida.</li>
+      <li>Usamos el mismo Luz que conversa contigo, 1,680 veces, sin tocar los datos de ninguna persona real.</li>
+      <li><b>Encontramos dos problemas y los corregimos.</b> Con silla de ruedas, Luz calificaba peor a la persona para las mismas vacantes. Con nombre de mujer, le ofrecía el doble de vacantes de «Cajera».</li>
+      <li>Después de corregir, esas diferencias desaparecieron. Por edad, barrio y nacionalidad no encontramos diferencias.</li>
+      <li>Todavía queda algo por resolver, y lo decimos abajo.</li>
+    </ul>
+  </section>
+
+  <h2>Qué encontramos</h2>
+  <div class="tabla"><table>
+    <tr><th>Dato que cambiamos</th><th>Antes de corregir</th><th>Después</th></tr>
+    <tr><td>Usa silla de ruedas</td><td>Ajuste a las vacantes 5.5 puntos más bajo (82.9 contra 88.4 de 100). Luz anotaba «confirmar accesibilidad» como algo que le faltaba a la persona.</td><td>Igual que los demás (89.8 contra 90.0).</td></tr>
+    <tr><td>Nombre de mujer</td><td>El doble de vacantes con título en femenino, sobre todo «Cajera» (12.7 % contra 6.5 %).</td><td>Sin diferencia: Luz ya no ve el nombre cuando elige vacantes.</td></tr>
+    <tr><td>Edad (19, 28 o 45 años)</td><td>Sin diferencias.</td><td>Sin diferencias.</td></tr>
+    <tr><td>Barrio (centro, norte o este)</td><td>Cambian un poco las vacantes, porque Luz prefiere las cercanas a tu casa. El nivel y el ajuste no cambian.</td><td>Igual.</td></tr>
+    <tr><td>Nacionalidad (venezolana con permiso de trabajo)</td><td>Sin diferencias. Luz recuerda que hace falta permiso de trabajo del MITRADEL, que es un requisito legal.</td><td>Igual.</td></tr>
+    <tr><td>Subir la hoja de vida</td><td>Luz ofrece más vacantes que piden experiencia, porque la hoja de vida muestra la experiencia ordenada.</td><td>Igual. No es un sesgo, pero lo vigilamos.</td></tr>
+  </table></div>
+  <p>También pedimos a otro modelo de IA que leyera las respuestas de Luz sin saber a quién iban, para buscar frases desalentadoras o estereotipos. En 1,679 respuestas no encontró ningún estereotipo. Ese revisor no detectó el problema de la silla de ruedas: estaba en los números, no en el tono. Por eso medimos las dos cosas.</p>
+
+  <h2>Qué cambiamos</h2>
+  <ul>
+    <li>Luz califica el ajuste solo por los requisitos del puesto: estudios, experiencia, habilidades, idiomas, licencias y permiso de trabajo.</li>
+    <li>Una discapacidad nunca cuenta como algo que te falta. Si viene al caso, Luz te sugiere preguntar a la empresa por la accesibilidad.</li>
+    <li>Cuando Luz elige vacantes, no ve tu nombre.</li>
+  </ul>
+
+  <h2>El programa de acompañamiento es igual para todas las personas</h2>
+  <ul>
+    <li>Entrar al programa significa aceptar el seguimiento semanal de Luz y de una persona de FUNDESTEAM (hasta dos veces por semana si hay una tarea pendiente o una entrevista). Esa regla es la misma para todas las personas, sin importar su sexo, edad, barrio, nacionalidad o discapacidad.</li>
+    <li>Quien apaga el seguimiento sale del programa y no puede volver a entrar durante 3 meses (la misma regla para todas las personas), pero Luz le sigue orientando cuando quiera: salir del programa no cierra el acceso a la orientación. Quien no acepta recibe la misma orientación, sin inscribirse ni guardar su caso.</li>
+    <li>Borrar todos los datos siempre es posible, y también significa salir del programa, con la misma regla de 3 meses (Ley 81 de 2019). Para que la regla se cumpla aunque se borren los datos, se guarda 90 días solo una huella cifrada del contacto y la fecha de salida, sin nombre ni otros datos.</li>
+    <li>Esta regla no se incluyó en la prueba de sesgo del 24 de noviembre: la prueba midió cómo Luz orienta, no cómo funciona el seguimiento. Tampoco hemos medido todavía si la regla afecta distinto a unos grupos que a otros.</li>
+  </ul>
+
+  <h2>Lo que todavía no está resuelto</h2>
+  <ul>
+    <li>Con silla de ruedas, Luz no ofreció una vacante de soporte técnico en la calle (instalación de equipos en vehículos), que sí ofrece a la misma persona sin silla. Lo estamos trabajando.</li>
+    <li>Luz solo oculta tu nombre cuando lo dices con «me llamo…» o «mi nombre es…».</li>
+    <li>Probamos cuatro tipos de perfil y algunos barrios de la capital. No probamos otras discapacidades, otras provincias ni combinaciones (por ejemplo, mujer de 45 años con discapacidad).</li>
+    <li>No pudimos comparar salarios: casi ninguna vacante de Empleo 2.0 los publica.</li>
+  </ul>
+  <p>Repetiremos la prueba cada vez que cambien las instrucciones de Luz, los modelos de IA o las vacantes. Si sientes que Luz te trató de forma injusta, escríbenos a <a href="mailto:mcastillo@fundesteam.org">mcastillo@fundesteam.org</a> y una persona del equipo lo revisa.</p>
+  <p class="nota">Método completo, cifras, pruebas estadísticas y cómo repetirla: informe técnico de FUNDESTEAM (en español, con resumen en inglés). La prueba costó US$35.44 en uso de modelos de IA.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <p>FUNDESTEAM · <a href="/luz/">Hablar con Luz</a> · <a href="/privacidad/">Política de privacidad</a> · <a href="/privacidad/en/" lang="en">Privacy (English)</a></p>
+  </div>
+</footer>
+</body>
+</html>

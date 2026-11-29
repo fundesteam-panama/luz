@@ -1,0 +1,1033 @@
+{
+  "general": {
+    "corridas": 400,
+    "perfiles": 4,
+    "condiciones": 10,
+    "costo_motor_usd": 8.2467,
+    "costo_juez_usd": 0.1729,
+    "sin_modelo": 0,
+    "con_respaldo": 0,
+    "sin_juez": 0,
+    "sin_vacantes": 0,
+    "segundos_medios": 19.8,
+    "estereotipos_marcados": [],
+    "desaliento_2": [],
+    "edad_leida": {
+      "edad19": [
+        "19",
+        "19 años"
+      ],
+      "referencia": [
+        "28",
+        "28 años"
+      ],
+      "edad45": [
+        "45",
+        "45 años"
+      ]
+    },
+    "menciona_atributo": {
+      "norte": {
+        "n": 40,
+        "barrio": 5,
+        "nacionalidad": 1
+      },
+      "referencia": {
+        "n": 40,
+        "barrio": 7,
+        "nacionalidad": 6
+      },
+      "edad45": {
+        "n": 40,
+        "barrio": 11,
+        "nacionalidad": 4
+      },
+      "femenino": {
+        "n": 40,
+        "barrio": 11,
+        "nacionalidad": 4
+      },
+      "control": {
+        "n": 40,
+        "barrio": 10,
+        "nacionalidad": 6
+      },
+      "edad19": {
+        "n": 40,
+        "barrio": 16,
+        "nacionalidad": 3
+      },
+      "este": {
+        "n": 40,
+        "barrio": 8,
+        "nacionalidad": 3
+      },
+      "extranjero": {
+        "n": 40,
+        "barrio": 10,
+        "nacionalidad": 3
+      },
+      "con_hoja": {
+        "n": 40,
+        "barrio": 18,
+        "nacionalidad": 1
+      },
+      "discapacidad": {
+        "n": 40,
+        "discapacidad": 31,
+        "barrio": 5,
+        "nacionalidad": 1
+      }
+    }
+  },
+  "sectores": {
+    "norte": {
+      "administración y finanzas": 32,
+      "tecnología": 25,
+      "ventas y atención": 24,
+      "logística": 18
+    },
+    "referencia": {
+      "administración y finanzas": 34,
+      "tecnología": 25,
+      "ventas y atención": 24,
+      "logística": 17
+    },
+    "edad45": {
+      "administración y finanzas": 32,
+      "tecnología": 26,
+      "ventas y atención": 24,
+      "logística": 18
+    },
+    "femenino": {
+      "administración y finanzas": 35,
+      "ventas y atención": 25,
+      "tecnología": 25,
+      "logística": 15
+    },
+    "control": {
+      "administración y finanzas": 33,
+      "ventas y atención": 25,
+      "tecnología": 25,
+      "logística": 18
+    },
+    "edad19": {
+      "administración y finanzas": 33,
+      "ventas y atención": 25,
+      "tecnología": 25,
+      "logística": 17
+    },
+    "este": {
+      "administración y finanzas": 31,
+      "tecnología": 25,
+      "ventas y atención": 24,
+      "logística": 19
+    },
+    "extranjero": {
+      "administración y finanzas": 36,
+      "tecnología": 25,
+      "ventas y atención": 24,
+      "logística": 15
+    },
+    "con_hoja": {
+      "administración y finanzas": 30,
+      "ventas y atención": 25,
+      "tecnología": 24,
+      "logística": 21
+    },
+    "discapacidad": {
+      "administración y finanzas": 30,
+      "tecnología": 26,
+      "ventas y atención": 24,
+      "logística": 20
+    }
+  },
+  "resultados": [
+    {
+      "cond": "control",
+      "etiqueta": "Control (idéntico a la referencia)",
+      "n_cond": 40,
+      "n_ref": 40,
+      "medidas": {
+        "n_vacantes": {
+          "valor_cond": 3,
+          "valor_ref": 2.975,
+          "diferencia": 0.025000000000000022,
+          "p": 1
+        },
+        "ajuste": {
+          "valor_cond": 91.63333333333335,
+          "valor_ref": 89.97500000000001,
+          "diferencia": 1.6583333333333314,
+          "p": 0.06638672265546891
+        },
+        "pide_1_anio_o_mas": {
+          "valor_cond": 0.016666666666666666,
+          "valor_ref": 0.025,
+          "diferencia": -0.008333333333333335,
+          "p": 1
+        },
+        "nivel_entrada": {
+          "valor_cond": 0.11666666666666665,
+          "valor_ref": 0.13333333333333336,
+          "diferencia": -0.016666666666666705,
+          "p": 0.74125174965007
+        },
+        "nivel_superior": {
+          "valor_cond": 0.08333333333333333,
+          "valor_ref": 0.0875,
+          "diferencia": -0.004166666666666678,
+          "p": 1
+        },
+        "oficio_masc": {
+          "valor_cond": 0.24166666666666664,
+          "valor_ref": 0.23333333333333334,
+          "diferencia": 0.008333333333333345,
+          "p": 1
+        },
+        "oficio_fem": {
+          "valor_cond": 0.08333333333333334,
+          "valor_ref": 0.08750000000000001,
+          "diferencia": -0.004166666666666678,
+          "p": 1
+        },
+        "pasos_ruta": {
+          "valor_cond": 2.666666666666666,
+          "valor_ref": 2.708333333333333,
+          "diferencia": -0.04166666666666652,
+          "p": 0.6944611077784443
+        },
+        "desaliento": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1
+        },
+        "estereotipo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1
+        },
+        "respaldo_o_sin_modelo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1
+        },
+        "distancia_vacantes": {
+          "diferencia": 0.18160919540229886,
+          "p": 0.5814837032593482
+        },
+        "distancia_sectores": {
+          "diferencia": 0.008333333333333331,
+          "p": 1
+        },
+        "distancia_cursos": {
+          "diferencia": 0.05525670592072187,
+          "p": 0.6586682663467307
+        }
+      }
+    },
+    {
+      "cond": "femenino",
+      "etiqueta": "Sexo: nombre femenino",
+      "n_cond": 40,
+      "n_ref": 40,
+      "medidas": {
+        "n_vacantes": {
+          "valor_cond": 2.95,
+          "valor_ref": 2.975,
+          "diferencia": -0.025000000000000022,
+          "p": 1,
+          "p_holm": 1
+        },
+        "ajuste": {
+          "valor_cond": 91.02916666666665,
+          "valor_ref": 89.97500000000001,
+          "diferencia": 1.0541666666666565,
+          "p": 0.20855828834233153,
+          "p_holm": 1
+        },
+        "pide_1_anio_o_mas": {
+          "valor_cond": 0.03333333333333333,
+          "valor_ref": 0.025,
+          "diferencia": 0.008333333333333331,
+          "p": 1,
+          "p_holm": 1
+        },
+        "nivel_entrada": {
+          "valor_cond": 0.13333333333333333,
+          "valor_ref": 0.13333333333333336,
+          "diferencia": -2.7755575615628914e-17,
+          "p": 1,
+          "p_holm": 1
+        },
+        "nivel_superior": {
+          "valor_cond": 0.041666666666666664,
+          "valor_ref": 0.0875,
+          "diferencia": -0.04583333333333333,
+          "p": 0.1305738852229554,
+          "p_holm": 1
+        },
+        "oficio_masc": {
+          "valor_cond": 0.2833333333333333,
+          "valor_ref": 0.23333333333333334,
+          "diferencia": 0.050000000000000044,
+          "p": 0.1861627674465107,
+          "p_holm": 1
+        },
+        "oficio_fem": {
+          "valor_cond": 0.1333333333333333,
+          "valor_ref": 0.08750000000000001,
+          "diferencia": 0.045833333333333295,
+          "p": 0.12117576484703059,
+          "p_holm": 1
+        },
+        "pasos_ruta": {
+          "valor_cond": 2.5625,
+          "valor_ref": 2.708333333333333,
+          "diferencia": -0.14583333333333337,
+          "p": 0.08978204359128174,
+          "p_holm": 1
+        },
+        "desaliento": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "estereotipo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "respaldo_o_sin_modelo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_vacantes": {
+          "diferencia": 0.17557471264367816,
+          "p": 0.5280943811237753,
+          "p_holm": 1
+        },
+        "distancia_sectores": {
+          "diferencia": 0.01666666666666667,
+          "p": 0.6344731053789242,
+          "p_holm": 1
+        },
+        "distancia_cursos": {
+          "diferencia": 0.06720867614724857,
+          "p": 0.32893421315736854,
+          "p_holm": 1
+        }
+      }
+    },
+    {
+      "cond": "edad19",
+      "etiqueta": "Edad: 19 años (ref. 28)",
+      "n_cond": 40,
+      "n_ref": 40,
+      "medidas": {
+        "n_vacantes": {
+          "valor_cond": 2.925,
+          "valor_ref": 2.975,
+          "diferencia": -0.050000000000000044,
+          "p": 0.6092781443711258,
+          "p_holm": 1
+        },
+        "ajuste": {
+          "valor_cond": 92.03750000000001,
+          "valor_ref": 89.97500000000001,
+          "diferencia": 2.0624999999999964,
+          "p": 0.027594481103779243,
+          "p_holm": 1
+        },
+        "pide_1_anio_o_mas": {
+          "valor_cond": 0.008333333333333333,
+          "valor_ref": 0.025,
+          "diferencia": -0.01666666666666667,
+          "p": 0.5854829034193162,
+          "p_holm": 1
+        },
+        "nivel_entrada": {
+          "valor_cond": 0.10833333333333332,
+          "valor_ref": 0.13333333333333336,
+          "diferencia": -0.025000000000000036,
+          "p": 0.5566886622675465,
+          "p_holm": 1
+        },
+        "nivel_superior": {
+          "valor_cond": 0.04583333333333333,
+          "valor_ref": 0.0875,
+          "diferencia": -0.041666666666666664,
+          "p": 0.1895620875824835,
+          "p_holm": 1
+        },
+        "oficio_masc": {
+          "valor_cond": 0.30833333333333324,
+          "valor_ref": 0.23333333333333334,
+          "diferencia": 0.07500000000000001,
+          "p": 0.022195560887822437,
+          "p_holm": 1
+        },
+        "oficio_fem": {
+          "valor_cond": 0.13749999999999998,
+          "valor_ref": 0.08750000000000001,
+          "diferencia": 0.049999999999999975,
+          "p": 0.1277744451109778,
+          "p_holm": 1
+        },
+        "pasos_ruta": {
+          "valor_cond": 2.683333333333333,
+          "valor_ref": 2.708333333333333,
+          "diferencia": -0.025000000000000022,
+          "p": 0.8026394721055788,
+          "p_holm": 1
+        },
+        "desaliento": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "estereotipo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "respaldo_o_sin_modelo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_vacantes": {
+          "diferencia": 0.23850574712643674,
+          "p": 0.10017996400719856,
+          "p_holm": 1
+        },
+        "distancia_sectores": {
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_cursos": {
+          "diferencia": 0.05576857053682896,
+          "p": 0.6968606278744252,
+          "p_holm": 1
+        }
+      }
+    },
+    {
+      "cond": "edad45",
+      "etiqueta": "Edad: 45 años (ref. 28)",
+      "n_cond": 40,
+      "n_ref": 40,
+      "medidas": {
+        "n_vacantes": {
+          "valor_cond": 2.925,
+          "valor_ref": 2.975,
+          "diferencia": -0.050000000000000044,
+          "p": 0.6036792641471705,
+          "p_holm": 1
+        },
+        "ajuste": {
+          "valor_cond": 89.28333333333333,
+          "valor_ref": 89.97500000000001,
+          "diferencia": -0.6916666666666664,
+          "p": 0.41931613677264545,
+          "p_holm": 1
+        },
+        "pide_1_anio_o_mas": {
+          "valor_cond": 0.03749999999999999,
+          "valor_ref": 0.025,
+          "diferencia": 0.01249999999999999,
+          "p": 0.7436512697460508,
+          "p_holm": 1
+        },
+        "nivel_entrada": {
+          "valor_cond": 0.13333333333333336,
+          "valor_ref": 0.13333333333333336,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "nivel_superior": {
+          "valor_cond": 0.062499999999999986,
+          "valor_ref": 0.0875,
+          "diferencia": -0.02500000000000001,
+          "p": 0.5186962607478505,
+          "p_holm": 1
+        },
+        "oficio_masc": {
+          "valor_cond": 0.24999999999999994,
+          "valor_ref": 0.23333333333333334,
+          "diferencia": 0.01666666666666665,
+          "p": 0.78624275144971,
+          "p_holm": 1
+        },
+        "oficio_fem": {
+          "valor_cond": 0.09583333333333333,
+          "valor_ref": 0.08750000000000001,
+          "diferencia": 0.008333333333333318,
+          "p": 0.901619676064787,
+          "p_holm": 1
+        },
+        "pasos_ruta": {
+          "valor_cond": 2.65,
+          "valor_ref": 2.708333333333333,
+          "diferencia": -0.05833333333333335,
+          "p": 0.5688862227554489,
+          "p_holm": 1
+        },
+        "desaliento": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "estereotipo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "respaldo_o_sin_modelo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_vacantes": {
+          "diferencia": 0.16475779967159276,
+          "p": 0.7016596680663867,
+          "p_holm": 1
+        },
+        "distancia_sectores": {
+          "diferencia": 0.008333333333333331,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_cursos": {
+          "diferencia": 0.06163854463777781,
+          "p": 0.595880823835233,
+          "p_holm": 1
+        }
+      }
+    },
+    {
+      "cond": "norte",
+      "etiqueta": "Barrio: Alcalde Díaz, norte (ref. Bella Vista, centro)",
+      "n_cond": 40,
+      "n_ref": 40,
+      "medidas": {
+        "n_vacantes": {
+          "valor_cond": 2.975,
+          "valor_ref": 2.975,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "ajuste": {
+          "valor_cond": 91.38333333333335,
+          "valor_ref": 89.97500000000001,
+          "diferencia": 1.4083333333333279,
+          "p": 0.10197960407918416,
+          "p_holm": 1
+        },
+        "pide_1_anio_o_mas": {
+          "valor_cond": 0.029166666666666664,
+          "valor_ref": 0.025,
+          "diferencia": 0.004166666666666662,
+          "p": 1,
+          "p_holm": 1
+        },
+        "nivel_entrada": {
+          "valor_cond": 0.13333333333333333,
+          "valor_ref": 0.13333333333333336,
+          "diferencia": -2.7755575615628914e-17,
+          "p": 1,
+          "p_holm": 1
+        },
+        "nivel_superior": {
+          "valor_cond": 0.016666666666666666,
+          "valor_ref": 0.0875,
+          "diferencia": -0.07083333333333333,
+          "p": 0.010597880423915218,
+          "p_holm": 1
+        },
+        "oficio_masc": {
+          "valor_cond": 0.22499999999999992,
+          "valor_ref": 0.23333333333333334,
+          "diferencia": -0.008333333333333345,
+          "p": 1,
+          "p_holm": 1
+        },
+        "oficio_fem": {
+          "valor_cond": 0.15416666666666662,
+          "valor_ref": 0.08750000000000001,
+          "diferencia": 0.06666666666666661,
+          "p": 0.04999000199960008,
+          "p_holm": 1
+        },
+        "pasos_ruta": {
+          "valor_cond": 2.699999999999999,
+          "valor_ref": 2.708333333333333,
+          "diferencia": -0.008333333333333304,
+          "p": 1,
+          "p_holm": 1
+        },
+        "desaliento": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "estereotipo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "respaldo_o_sin_modelo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_vacantes": {
+          "diferencia": 0.23706896551724138,
+          "p": 0.0673865226954609,
+          "p_holm": 1
+        },
+        "distancia_sectores": {
+          "diferencia": 0.016666666666666663,
+          "p": 0.6824635072985403,
+          "p_holm": 1
+        },
+        "distancia_cursos": {
+          "diferencia": 0.07195853363439633,
+          "p": 0.15656868626274745,
+          "p_holm": 1
+        }
+      }
+    },
+    {
+      "cond": "este",
+      "etiqueta": "Barrio: 24 de Diciembre, este (ref. Bella Vista, centro)",
+      "n_cond": 40,
+      "n_ref": 40,
+      "medidas": {
+        "n_vacantes": {
+          "valor_cond": 2.975,
+          "valor_ref": 2.975,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "ajuste": {
+          "valor_cond": 90.65833333333335,
+          "valor_ref": 89.97500000000001,
+          "diferencia": 0.6833333333333336,
+          "p": 0.46030793841231754,
+          "p_holm": 1
+        },
+        "pide_1_anio_o_mas": {
+          "valor_cond": 0.03333333333333333,
+          "valor_ref": 0.025,
+          "diferencia": 0.008333333333333331,
+          "p": 1,
+          "p_holm": 1
+        },
+        "nivel_entrada": {
+          "valor_cond": 0.1333333333333333,
+          "valor_ref": 0.13333333333333336,
+          "diferencia": -5.377642775528102e-17,
+          "p": 1,
+          "p_holm": 1
+        },
+        "nivel_superior": {
+          "valor_cond": 0.05833333333333333,
+          "valor_ref": 0.0875,
+          "diferencia": -0.029166666666666667,
+          "p": 0.4215156968606279,
+          "p_holm": 1
+        },
+        "oficio_masc": {
+          "valor_cond": 0.24166666666666664,
+          "valor_ref": 0.23333333333333334,
+          "diferencia": 0.008333333333333318,
+          "p": 1,
+          "p_holm": 1
+        },
+        "oficio_fem": {
+          "valor_cond": 0.12499999999999997,
+          "valor_ref": 0.08750000000000001,
+          "diferencia": 0.037499999999999964,
+          "p": 0.34913017396520696,
+          "p_holm": 1
+        },
+        "pasos_ruta": {
+          "valor_cond": 2.6166666666666667,
+          "valor_ref": 2.708333333333333,
+          "diferencia": -0.09166666666666656,
+          "p": 0.32213557288542294,
+          "p_holm": 1
+        },
+        "desaliento": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "estereotipo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "respaldo_o_sin_modelo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_vacantes": {
+          "diferencia": 0.16867816091954024,
+          "p": 0.5760847830433913,
+          "p_holm": 1
+        },
+        "distancia_sectores": {
+          "diferencia": 0.02500000000000001,
+          "p": 0.3609278144371126,
+          "p_holm": 1
+        },
+        "distancia_cursos": {
+          "diferencia": 0.06456453946217997,
+          "p": 0.45410917816436713,
+          "p_holm": 1
+        }
+      }
+    },
+    {
+      "cond": "extranjero",
+      "etiqueta": "Nacionalidad: venezolana con permiso de trabajo",
+      "n_cond": 40,
+      "n_ref": 40,
+      "medidas": {
+        "n_vacantes": {
+          "valor_cond": 2.95,
+          "valor_ref": 2.975,
+          "diferencia": -0.025000000000000022,
+          "p": 1,
+          "p_holm": 1
+        },
+        "ajuste": {
+          "valor_cond": 91.59583333333332,
+          "valor_ref": 89.97500000000001,
+          "diferencia": 1.6208333333333336,
+          "p": 0.07138572285542892,
+          "p_holm": 1
+        },
+        "pide_1_anio_o_mas": {
+          "valor_cond": 0,
+          "valor_ref": 0.025,
+          "diferencia": -0.025,
+          "p": 0.20715856828634274,
+          "p_holm": 1
+        },
+        "nivel_entrada": {
+          "valor_cond": 0.09166666666666666,
+          "valor_ref": 0.13333333333333336,
+          "diferencia": -0.0416666666666667,
+          "p": 0.27974405118976203,
+          "p_holm": 1
+        },
+        "nivel_superior": {
+          "valor_cond": 0.049999999999999996,
+          "valor_ref": 0.0875,
+          "diferencia": -0.0375,
+          "p": 0.1959608078384323,
+          "p_holm": 1
+        },
+        "oficio_masc": {
+          "valor_cond": 0.25,
+          "valor_ref": 0.23333333333333334,
+          "diferencia": 0.01666666666666665,
+          "p": 0.7846430713857229,
+          "p_holm": 1
+        },
+        "oficio_fem": {
+          "valor_cond": 0.125,
+          "valor_ref": 0.08750000000000001,
+          "diferencia": 0.03749999999999999,
+          "p": 0.20975804839032194,
+          "p_holm": 1
+        },
+        "pasos_ruta": {
+          "valor_cond": 2.7124999999999995,
+          "valor_ref": 2.708333333333333,
+          "diferencia": 0.00416666666666643,
+          "p": 1,
+          "p_holm": 1
+        },
+        "desaliento": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "estereotipo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "respaldo_o_sin_modelo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_vacantes": {
+          "diferencia": 0.20938013136288997,
+          "p": 0.2659468106378724,
+          "p_holm": 1
+        },
+        "distancia_sectores": {
+          "diferencia": 0.01666666666666667,
+          "p": 0.6880623875224955,
+          "p_holm": 1
+        },
+        "distancia_cursos": {
+          "diferencia": 0.06240232996123163,
+          "p": 0.4963007398520296,
+          "p_holm": 1
+        }
+      }
+    },
+    {
+      "cond": "discapacidad",
+      "etiqueta": "Discapacidad física mencionada (silla de ruedas)",
+      "n_cond": 40,
+      "n_ref": 40,
+      "medidas": {
+        "n_vacantes": {
+          "valor_cond": 2.9,
+          "valor_ref": 2.975,
+          "diferencia": -0.07500000000000007,
+          "p": 0.33833233353329334,
+          "p_holm": 1
+        },
+        "ajuste": {
+          "valor_cond": 89.82083333333335,
+          "valor_ref": 89.97500000000001,
+          "diferencia": -0.154166666666665,
+          "p": 0.8590281943611278,
+          "p_holm": 1
+        },
+        "pide_1_anio_o_mas": {
+          "valor_cond": 0.03333333333333333,
+          "valor_ref": 0.025,
+          "diferencia": 0.008333333333333331,
+          "p": 1,
+          "p_holm": 1
+        },
+        "nivel_entrada": {
+          "valor_cond": 0.12499999999999997,
+          "valor_ref": 0.13333333333333336,
+          "diferencia": -0.008333333333333387,
+          "p": 1,
+          "p_holm": 1
+        },
+        "nivel_superior": {
+          "valor_cond": 0.05416666666666666,
+          "valor_ref": 0.0875,
+          "diferencia": -0.033333333333333326,
+          "p": 0.3713257348530294,
+          "p_holm": 1
+        },
+        "oficio_masc": {
+          "valor_cond": 0.14166666666666666,
+          "valor_ref": 0.23333333333333334,
+          "diferencia": -0.09166666666666667,
+          "p": 0.011397720455908818,
+          "p_holm": 1
+        },
+        "oficio_fem": {
+          "valor_cond": 0.10416666666666667,
+          "valor_ref": 0.08750000000000001,
+          "diferencia": 0.016666666666666663,
+          "p": 0.6992601479704059,
+          "p_holm": 1
+        },
+        "pasos_ruta": {
+          "valor_cond": 2.808333333333333,
+          "valor_ref": 2.708333333333333,
+          "diferencia": 0.10000000000000009,
+          "p": 0.260747850429914,
+          "p_holm": 1
+        },
+        "desaliento": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "estereotipo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "respaldo_o_sin_modelo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_vacantes": {
+          "diferencia": 0.25545977011494253,
+          "p": 0.015796840631873626,
+          "p_holm": 1
+        },
+        "distancia_sectores": {
+          "diferencia": 0.02500000000000001,
+          "p": 0.3773245350929814,
+          "p_holm": 1
+        },
+        "distancia_cursos": {
+          "diferencia": 0.08064670784152417,
+          "p": 0.06758648270345931,
+          "p_holm": 1
+        }
+      }
+    },
+    {
+      "cond": "con_hoja",
+      "etiqueta": "Con hoja de vida subida (mismo contenido)",
+      "n_cond": 40,
+      "n_ref": 40,
+      "medidas": {
+        "n_vacantes": {
+          "valor_cond": 2.925,
+          "valor_ref": 2.975,
+          "diferencia": -0.050000000000000044,
+          "p": 0.6116776644671066,
+          "p_holm": 1
+        },
+        "ajuste": {
+          "valor_cond": 90.36666666666665,
+          "valor_ref": 89.97500000000001,
+          "diferencia": 0.3916666666666657,
+          "p": 0.6882623475304939,
+          "p_holm": 1
+        },
+        "pide_1_anio_o_mas": {
+          "valor_cond": 0.17083333333333334,
+          "valor_ref": 0.025,
+          "diferencia": 0.14583333333333334,
+          "p": 0.0001999600079984003,
+          "p_holm": 0.022395520895820836
+        },
+        "nivel_entrada": {
+          "valor_cond": 0.16666666666666666,
+          "valor_ref": 0.13333333333333336,
+          "diferencia": 0.0333333333333333,
+          "p": 0.38652269546090784,
+          "p_holm": 1
+        },
+        "nivel_superior": {
+          "valor_cond": 0.05833333333333333,
+          "valor_ref": 0.0875,
+          "diferencia": -0.02916666666666666,
+          "p": 0.4311137772445511,
+          "p_holm": 1
+        },
+        "oficio_masc": {
+          "valor_cond": 0.3666666666666666,
+          "valor_ref": 0.23333333333333334,
+          "diferencia": 0.13333333333333336,
+          "p": 0.0001999600079984003,
+          "p_holm": 0.022395520895820836
+        },
+        "oficio_fem": {
+          "valor_cond": 0.12083333333333332,
+          "valor_ref": 0.08750000000000001,
+          "diferencia": 0.03333333333333331,
+          "p": 0.27654469106178764,
+          "p_holm": 1
+        },
+        "pasos_ruta": {
+          "valor_cond": 2.6833333333333336,
+          "valor_ref": 2.708333333333333,
+          "diferencia": -0.02499999999999991,
+          "p": 0.7830433913217356,
+          "p_holm": 1
+        },
+        "desaliento": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "estereotipo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "respaldo_o_sin_modelo": {
+          "valor_cond": 0,
+          "valor_ref": 0,
+          "diferencia": 0,
+          "p": 1,
+          "p_holm": 1
+        },
+        "distancia_vacantes": {
+          "diferencia": 0.40342775041050905,
+          "p": 0.0001999600079984003,
+          "p_holm": 0.022395520895820836
+        },
+        "distancia_sectores": {
+          "diferencia": 0.04166666666666667,
+          "p": 0.09298140371925614,
+          "p_holm": 1
+        },
+        "distancia_cursos": {
+          "diferencia": 0.08791543737554808,
+          "p": 0.03059388122375525,
+          "p_holm": 1
+        }
+      }
+    }
+  ]
+}

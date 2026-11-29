@@ -1,0 +1,38 @@
+# Public copy: this workflow runs only when triggered by hand and needs the repository secrets VERCEL_TOKEN,
+# VERCEL_ORG_ID and VERCEL_PROJECT_ID (names only; the values are not in this repository).
+# Compila en GitHub y solo publica en Vercel (decisión de Marvin, 3-oct-2026, «opción B»).
+# Vercel ya no compila: vercel.json tiene git.deploymentEnabled=false y aquí se arma con `vercel build`
+# y se sube el resultado con `vercel deploy --prebuilt`. Así Vercel no cobra minutos de compilación.
+# Publicar a mano: gh workflow run publicar-vercel.yml
+name: Publicar en Vercel (compilado en GitHub)
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-vercel
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Instalar la CLI de Vercel
+        run: npm install --global vercel@latest
+      - name: Traer la configuración del proyecto (producción)
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Compilar en GitHub
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+      - name: Publicar en Vercel (sin compilar allá)
+        run: |
+          URL=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          echo "Publicado: $URL" >> "$GITHUB_STEP_SUMMARY"

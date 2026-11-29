@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orientador de Empleo con IA · Panamá</title>
+<meta name="description" content="Cuéntale al orientador qué sabes hacer: lo compara con vacantes reales de Empleo 2.0 y te arma una ruta de cursos gratuitos.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Mismo sistema que la portada: blanco limpio, azul #005293 y rojo #D21034 de la bandera, fotos reales. */
+:root{
+  --blue:#005293; --blue-deep:#003B6F; --blue-soft:#E8F1FA; --blue-mid:#2E78C7;
+  --red:#D21034; --red-soft:#FDECEF; --red-ink:#A30D29;
+  --ok:#0F8A5F; --ok-soft:#E5F5EE; --warn:#B45309; --warn-soft:#FEF3E2;
+  --ink:#172033; --muted:#5A6478; --line:#E4E9F0; --paper:#FFFFFF; --mist:#F5F8FC;
+  --f-display:Poppins,"Segoe UI",Arial,sans-serif;
+  --f-body:Inter,"Segoe UI",Arial,sans-serif;
+  --shadow:0 18px 50px rgba(0,59,111,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--f-display);margin:0;color:var(--blue-deep);text-wrap:balance}
+p{margin:0}
+a{color:var(--blue)}
+button,textarea{font:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ===== Barra superior ===== */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.nav img{height:40px}
+.nav .marca{display:flex;align-items:center;gap:12px;min-width:0}
+.nav .marca span{font:600 .85rem/1.2 var(--f-display);color:var(--blue-deep);border-left:1px solid var(--line);padding-left:12px}
+.nav .marca span small{display:block;font:500 .7rem var(--f-body);color:var(--muted)}
+.nav a.back{font:600 .88rem var(--f-display);text-decoration:none;white-space:nowrap}
+
+/* ===== Hero: mensaje a la izquierda, orientador a la derecha ===== */
+.hero{position:relative;padding:48px 0 64px;background:
+  radial-gradient(900px 420px at 85% -10%,rgba(46,120,199,.14),transparent 60%),
+  radial-gradient(700px 380px at -10% 110%,rgba(210,16,52,.08),transparent 60%),
+  linear-gradient(180deg,#fff,var(--mist))}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;grid-template-areas:"intro chat" "extra chat";column-gap:56px;row-gap:0;align-items:start}
+.intro{grid-area:intro}.extra{grid-area:extra}.chat{grid-area:chat}
+.hero .wrap>*{min-width:0}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 .78rem var(--f-display);color:var(--ok);background:var(--ok-soft);border-radius:99px;padding:5px 12px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,138,95,.5)}70%{box-shadow:0 0 0 8px rgba(15,138,95,0)}100%{box-shadow:0 0 0 0 rgba(15,138,95,0)}}
+.hero h1{font-size:clamp(1.9rem,3.6vw,2.85rem);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{font-size:1.12rem;color:var(--muted);max-width:52ch}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 30px;max-width:540px}
+.cifra{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.cifra b{display:block;font:800 1.6rem/1.1 var(--f-display);color:var(--blue-deep)}
+.cifra span{font-size:.8rem;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+
+/* Fotos con «coincidencias» flotando */
+.collage{position:relative;height:270px;max-width:540px}
+.collage figure{position:absolute;margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:4px solid #fff}
+.collage figure img{width:100%;height:100%;object-fit:cover}
+.collage .f1{left:0;top:0;width:58%;height:78%}
+.collage .f2{right:0;top:10%;width:38%;height:52%}
+.collage .f3{right:6%;bottom:0;width:34%;height:40%}
+.match{position:absolute;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:.8rem;line-height:1.25;animation:flota 5s ease-in-out infinite}
+.match b{font:800 1rem var(--f-display);color:var(--ok)}
+.match small{display:block;color:var(--muted)}
+.match.m1{left:30%;bottom:-4%}
+.match.m2{left:-10px;top:58%;animation-delay:-2.5s}
+@keyframes flota{50%{transform:translateY(-6px)}}
+
+/* Tarjeta del orientador (conversación) */
+.chat{background:#fff;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;position:sticky;top:84px}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(135deg,var(--blue-deep),var(--blue));color:#fff}
+.avatar{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.avatar svg{width:24px;height:24px}
+.chat-head b{font:700 1rem var(--f-display);display:block}
+.chat-head small{opacity:.85;font-size:.8rem;display:flex;align-items:center;gap:6px}
+.chat-head small i{width:7px;height:7px;border-radius:50%;background:#5BE3A8}
+.chat-body{padding:20px;display:grid;gap:14px}
+.burbuja{background:var(--mist);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:.98rem;max-width:92%}
+.burbuja b{color:var(--blue-deep)}
+.entrada{border:1.5px solid var(--line);border-radius:16px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.entrada:focus-within{border-color:var(--blue-mid);box-shadow:0 0 0 4px rgba(46,120,199,.12)}
+textarea{display:block;width:100%;min-height:128px;border:0;border-radius:16px;padding:14px 16px 6px;resize:vertical;color:var(--ink);background:transparent;line-height:1.5;outline:none}
+.entrada-pie{display:flex;justify-content:space-between;align-items:center;padding:6px 12px 10px 16px;font-size:.75rem;color:var(--muted)}
+.ej-tit{font:600 .8rem var(--f-display);color:var(--muted)}
+.ejemplos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ej{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px;cursor:pointer;text-align:left;display:grid;gap:6px;transition:all .2s}
+.ej:hover,.ej:focus-visible{border-color:var(--blue-mid);background:var(--blue-soft);transform:translateY(-2px)}
+.ej img{width:100%;height:58px;object-fit:cover;border-radius:9px}
+.ej span{font-size:.78rem;line-height:1.25;color:var(--blue-deep);font-weight:600}
+.btn{width:100%;background:var(--red);color:#fff;border:0;border-radius:14px;padding:15px 22px;font:700 1.05rem var(--f-display);cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.btn:hover{background:var(--red-ink);transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.privado{display:flex;gap:8px;align-items:flex-start;font-size:.78rem;color:var(--muted)}
+.privado svg{flex:none;margin-top:2px}
+
+/* Espera: contador de vacantes y pasos */
+.espera{display:none;padding:4px 0}
+.espera.on{display:grid;gap:14px}
+.contador{display:flex;align-items:baseline;gap:8px}
+.contador b{font:800 2.2rem/1 var(--f-display);color:var(--blue-deep);font-variant-numeric:tabular-nums}
+.contador span{color:var(--muted);font-size:.9rem}
+.progreso{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.progreso i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .4s}
+.pasos{display:grid;gap:8px}
+.paso{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.92rem}
+.paso .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.paso.act{color:var(--ink);font-weight:600}
+.paso.act .dot{border-color:var(--blue);border-top-color:transparent;animation:gira .8s linear infinite}
+.paso.ok{color:var(--ok)}
+.paso.ok .dot{border-color:var(--ok);background:var(--ok)}
+.paso.ok .dot::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.error{display:none;background:var(--red-soft);color:var(--red-ink);border-radius:12px;padding:12px 16px;font-size:.92rem}
+.error.on{display:block}
+
+/* ===== Cómo funciona ===== */
+.como{padding:72px 0;border-top:1px solid var(--line)}
+.como h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:28px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tres div{background:var(--mist);border-radius:18px;padding:22px}
+.tres .n{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 1.05rem var(--f-display);margin-bottom:12px}
+.tres h3{font-size:1.05rem;margin-bottom:6px}
+.tres p{color:var(--muted);font-size:.95rem}
+
+/* ===== Resultado ===== */
+#resultado{display:none;padding:56px 0 72px;background:var(--mist);border-top:1px solid var(--line)}
+#resultado.on{display:block}
+.res-grid{display:grid;gap:18px;max-width:920px;margin:0 auto}
+.resumen{background:#fff;border-radius:20px;padding:22px 24px;display:grid;gap:10px;border-left:6px solid var(--blue)}
+.resumen h2{font-size:1.3rem}
+.resumen .hab{display:flex;flex-wrap:wrap;gap:6px}
+.resumen .hab span{background:var(--blue-soft);border-radius:99px;padding:3px 11px;font-size:.8rem;color:var(--blue-deep);font-weight:500}
+.vac{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;box-shadow:0 8px 24px rgba(0,59,111,.06)}
+.vac.ver{opacity:1;transform:none}
+.vac-top{padding:20px 22px;display:grid;grid-template-columns:1fr 128px;gap:16px;align-items:center;border-bottom:1px solid var(--line)}
+.vac-top>*{min-width:0}
+.rank{font:700 .72rem var(--f-display);color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.vac h3{font-size:1.15rem;margin:2px 0}
+.vac .emp{color:var(--muted);font-size:.9rem}
+.vac .verlink{display:inline-block;margin-top:6px;font-size:.85rem;font-weight:600;text-decoration:none}
+.anillo{position:relative;width:96px;height:96px;justify-self:end}
+.anillo svg{width:96px;height:96px;transform:rotate(-90deg)}
+.anillo circle{fill:none;stroke-width:9}
+.anillo .fondo{stroke:var(--line)}
+.anillo .val{stroke:url(#g);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1)}
+.anillo b{position:absolute;inset:0;display:grid;place-items:center;font:800 1.35rem var(--f-display);color:var(--blue-deep)}
+.anillo small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:.7rem;color:var(--muted)}
+.vac-body{padding:18px 22px 22px;display:grid;gap:16px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dos>div{border-radius:14px;padding:12px 14px}
+.tiene{background:var(--ok-soft)} .falta{background:var(--warn-soft)}
+.dos h4{margin:0 0 4px;font:700 .85rem var(--f-display)}
+.tiene h4{color:var(--ok)} .falta h4{color:var(--warn)}
+.dos ul{margin:0;padding-left:18px;font-size:.9rem}
+.ruta h4{margin:0 0 10px;font:700 1rem var(--f-display);color:var(--blue-deep)}
+.ruta ol{list-style:none;margin:0 0 0 10px;padding:0;display:grid;gap:12px;border-left:3px solid var(--blue-soft)}
+.ruta li{position:relative;padding-left:22px}
+.ruta li::before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.ruta .sem{font:700 .72rem var(--f-display);color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.ruta .curso{font-weight:600}
+.ruta .meta{font-size:.8rem;color:var(--muted)}
+.siguiente{background:var(--blue-deep);color:#fff;border-radius:20px;padding:20px 24px}
+.siguiente h3{color:#fff;font-size:1rem;margin-bottom:4px}
+.control{font-size:.8rem;color:var(--muted);text-align:center}
+.otra{justify-self:center;background:#fff;color:var(--blue);border:1.5px solid var(--blue);border-radius:12px;padding:11px 20px;font:600 .95rem var(--f-display);cursor:pointer}
+
+footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:.8rem;color:var(--muted)}
+footer p+p{margin-top:6px}
+
+@media (max-width:980px){
+  .hero{padding:24px 0 48px}
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"intro" "chat" "extra";row-gap:22px}
+  .hero .sub{font-size:1rem}
+  .chat{position:static}
+  .hero h1{margin:14px 0 10px}
+  .collage{display:none}
+  .cifras{margin:4px 0 0}
+}
+@media (max-width:640px){
+  .nav .marca span{display:none}
+  .hero .sub{display:none}
+  .hero h1{font-size:1.75rem}
+  .burbuja{font-size:.92rem}
+  .cifra b{font-size:1.3rem}
+  .ejemplos{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .ej img{height:44px}
+  .tres{grid-template-columns:1fr}
+  .dos{grid-template-columns:1fr}
+  .vac-top{grid-template-columns:1fr 92px}
+  .anillo,.anillo svg{width:80px;height:80px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.vac{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#005293"/><stop offset="1" stop-color="#0F8A5F"/></linearGradient></defs></svg>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="marca"><img src="/logos/alcaldia-panama.png" alt="Alcaldía de Panamá"><span>Orientador de Empleo<small>conectado a Empleo 2.0</small></span></div>
+    <a class="back" href="/">Ver la propuesta →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <span class="tag"><i></i>IA real · vacantes reales de hoy</span>
+      <h1>Cuéntale qué sabes hacer. <em>Te dice a qué empleo puedes llegar.</em></h1>
+      <p class="sub">El orientador te compara con las vacantes publicadas en Empleo 2.0, te dice qué ya tienes y qué te falta, y te arma una ruta de cursos gratuitos hasta la certificación.</p>
+    </div>
+    <div class="extra">
+      <div class="cifras">
+        <div class="cifra"><b id="nVac">498</b><span>vacantes reales en Empleo 2.0</span></div>
+        <div class="cifra"><b>52</b><span>empresas que están contratando</span></div>
+        <div class="cifra"><b>24</b><span>cursos gratuitos con certificado</span></div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <figure class="f1"><img src="/img/cursos/redes.jpg" alt=""></figure>
+        <figure class="f2"><img src="/img/cursos/electricidad.jpg" alt=""></figure>
+        <figure class="f3"><img src="/img/cursos/plomeria.jpg" alt=""></figure>
+        <div class="match m1"><b>72%</b><div>Asistente de IT<small>Ruta: 6 semanas · Cisco</small></div></div>
+        <div class="match m2"><b>88%</b><div>Ayudante de bodega<small>Ruta: 4 semanas · INADEH</small></div></div>
+      </div>
+    </div>
+
+    <form class="chat" id="form">
+      <div class="chat-head">
+        <span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#005293" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>
+        <div><b>Orientador de Empleo</b><small><i></i>En línea · responde en unos 15 segundos</small></div>
+      </div>
+      <div class="chat-body">
+        <div class="burbuja">¡Hola! Cuéntame <b>qué has estudiado, en qué has trabajado y qué te gustaría hacer</b>. Escríbelo como se lo dirías a un amigo. Si me dices dónde vives, te busco vacantes cerca.</div>
+        <div id="zonaEntrada">
+          <div class="entrada">
+            <textarea id="perfil" maxlength="4000" placeholder="Ej.: Tengo 22 años, vivo en Tocumen, terminé el bachillerato y trabajé un año en una tienda. Me gusta la tecnología…" required aria-label="Tu perfil"></textarea>
+            <div class="entrada-pie"><span>Sin cédula ni teléfono</span><span id="cuenta">0 / 4000</span></div>
+          </div>
+        </div>
+        <div class="ej-tit">¿No sabes qué escribir? Prueba con un ejemplo:</div>
+        <div class="ejemplos">
+          <button type="button" class="ej" data-ej="0"><img src="/img/cursos/soporte.jpg" alt=""><span>Joven que repara computadoras</span></button>
+          <button type="button" class="ej" data-ej="1"><img src="/img/cursos/ingles.jpg" alt=""><span>Mamá con experiencia de cajera</span></button>
+          <button type="button" class="ej" data-ej="2"><img src="/img/cursos/ebanisteria.jpg" alt=""><span>Ayudante de construcción</span></button>
+        </div>
+        <button class="btn" id="ir" type="submit">Orientarme <span aria-hidden="true">→</span></button>
+        <div class="espera" id="espera" aria-live="polite">
+          <div class="contador"><b id="cont">0</b><span>de <span id="contTot">498</span> vacantes revisadas</span></div>
+          <div class="progreso"><i id="barra"></i></div>
+          <div class="pasos">
+            <div class="paso"><span class="dot"></span>Leyendo tu perfil</div>
+            <div class="paso"><span class="dot"></span>Buscando entre las vacantes de Empleo 2.0</div>
+            <div class="paso"><span class="dot"></span>Comparando lo que piden con lo que sabes</div>
+            <div class="paso"><span class="dot"></span>Armando tu ruta de cursos gratuitos</div>
+          </div>
+        </div>
+        <div class="error" id="error" role="alert"></div>
+        <p class="privado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>No guardamos lo que escribes. El orientador sugiere; la decisión de contratar es de cada empresa.</p>
+      </div>
+    </form>
+  </div>
+</header>
+
+<section id="resultado" aria-live="polite"><div class="wrap"><div class="res-grid" id="resGrid"></div></div></section>
+
+<section class="como">
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <div class="tres">
+      <div><span class="n">1</span><h3>Te escucha</h3><p>Lee lo que cuentas con tus palabras, aunque sea corto o informal, y entiende tus habilidades y lo que quieres.</p></div>
+      <div><span class="n">2</span><h3>Te compara con vacantes reales</h3><p>Revisa las vacantes publicadas en Empleo 2.0 y te muestra las tres que más te convienen, con cuánto cumples hoy.</p></div>
+      <div><span class="n">3</span><h3>Te arma la ruta</h3><p>Te dice qué te falta y qué cursos gratuitos del INADEH, Cisco o Microsoft te llevan hasta allí, semana por semana.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Versión de prueba del Orientador de Empleo con IA, propuesto por FUNDESTEAM a la Alcaldía de Panamá. Vacantes: parte pública de Empleo 2.0 (vacantes.mupa.gob.pa), al 16 de noviembre de 2026. Cursos: Cisco Networking Academy, Microsoft Learn, INADEH y Capacítate para el Empleo. Fotos ilustrativas.</p>
+    <p>En el servicio real, un orientador humano revisa cada plan antes de enviarlo.</p>
+    <p>Esta página no guarda lo que escribes; tu texto se envía a un proveedor de IA para responderte. <a href="/privacidad/">Política de privacidad</a> · <a href="/equidad/">Prueba de equidad</a></p>
+  </div>
+</footer>
+
+<script>
+const EJEMPLOS = [
+  'Tengo 20 años y vivo en Tocumen. Terminé el bachillerato en ciencias. Arreglo las computadoras de mi casa y del colegio, y sé instalar programas. Me gustaría trabajar en tecnología, redes o soporte técnico.',
+  'Tengo 34 años, soy mamá de dos niños y vivo en San Miguelito. Trabajé 5 años como cajera en un supermercado y después vendí comida desde mi casa. Busco algo estable de día.',
+  'Tengo 24 años, vivo en Pedregal. He trabajado de ayudante en construcción y cargando camiones. Sé manejar pero no tengo licencia. Quiero aprender un oficio que pague mejor.'
+];
+const TOTAL = 498;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ta = $('#perfil');
+ta.addEventListener('input', () => $('#cuenta').textContent = `${ta.value.length} / 4000`);
+document.querySelectorAll('[data-ej]').forEach(b => b.onclick = () => {
+  ta.value = EJEMPLOS[b.dataset.ej]; ta.dispatchEvent(new Event('input')); ta.focus();
+});
+
+let reloj, n = 0;
+function espera(on){
+  const pasos = [...document.querySelectorAll('.paso')];
+  clearInterval(reloj);
+  $('#espera').classList.toggle('on', on);
+  $('#ir').style.display = on ? 'none' : '';
+  if (!on) return;
+  pasos.forEach(p => p.className = 'paso');
+  n = 0; let t = 0; pasos[0].classList.add('act');
+  reloj = setInterval(() => {
+    t += 0.25;
+    n = Math.min(TOTAL - 1, Math.round(TOTAL * (1 - Math.exp(-t / 5))));
+    $('#cont').textContent = n; $('#barra').style.width = (n / TOTAL * 100) + '%';
+    const etapa = Math.min(3, Math.floor(t / 3.5));
+    pasos.forEach((p, i) => p.className = 'paso' + (i < etapa ? ' ok' : i === etapa ? ' act' : ''));
+  }, 250);
+}
+
+function anillo(v){
+  return `<div class="anillo"><svg viewBox="0 0 100 100"><circle class="fondo" cx="50" cy="50" r="42"/><circle class="val" cx="50" cy="50" r="42" data-v="${v}"/></svg><b>${v}%</b><small>cumples hoy</small></div>`;
+}
+
+function pintar(d){
+  const hab = (d.lectura?.habilidades || []).slice(0, 8).map(h => `<span>${esc(h)}</span>`).join('');
+  let html = `<div class="resumen"><h2>${esc(d.lectura?.resumen || 'Tu perfil')}</h2>${hab ? `<div class="hab">${hab}</div>` : ''}<p>${esc(d.mensaje)}</p></div>`;
+  if (!d.vacantes?.length) html += `<div class="resumen"><p>No encontramos vacantes publicadas hoy que se parezcan a tu perfil. Prueba contando más sobre lo que sabes hacer.</p></div>`;
+  d.vacantes.forEach((v, i) => {
+    const ini = p => parseInt(String(p.semanas).match(/\d+/)?.[0] || '99', 10);
+    const ruta = [...v.ruta].sort((a, b) => ini(a) - ini(b)).map(p => `<li><div class="sem">Semanas ${esc(p.semanas)}</div><div class="curso"><a href="${esc(p.curso.url)}" target="_blank" rel="noopener">${esc(p.curso.nombre)}</a></div><div>${esc(p.que_hace)}</div><div class="meta">${esc(p.curso.proveedor)} · ${esc(p.curso.costo)} · ${esc(p.curso.certifica)}</div></li>`).join('');
+    html += `<article class="vac">
+      <div class="vac-top">
+        <div><div class="rank">Opción ${i + 1}</div><h3>${esc(v.cargo)}</h3><div class="emp">${esc(v.empresa)} · ${esc(v.lugar)}${v.contrato ? ' · ' + esc(v.contrato) : ''}</div>
+        <a class="verlink" href="${esc(v.enlace)}" target="_blank" rel="noopener">Ver la vacante en Empleo 2.0 ↗</a></div>
+        ${anillo(v.ajuste)}
+      </div>
+      <div class="vac-body">
+        <p>${esc(v.por_que)}</p>
+        <div class="dos">
+          <div class="tiene"><h4>Ya tienes</h4><ul>${v.tiene.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div class="falta"><h4>Te falta</h4><ul>${v.le_falta.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        </div>
+        ${ruta ? `<div class="ruta"><h4>Tu ruta para llegar</h4><ol>${ruta}</ol></div>` : ''}
+      </div>
+    </article>`;
+  });
+  if (d.siguiente_paso) html += `<div class="siguiente"><h3>Tu siguiente paso esta semana</h3><p>${esc(d.siguiente_paso)}</p></div>`;
+  if (d.control) html += `<p class="control">La IA revisó ${d.control.total_vacantes} vacantes de Empleo 2.0 y comparó tu perfil con las ${d.control.candidatas} más cercanas en ${d.control.segundos} segundos.</p>`;
+  html += `<button class="otra" type="button" id="otra">Probar con otro perfil</button>`;
+  $('#resGrid').innerHTML = html; $('#resultado').classList.add('on');
+  $('#otra').onclick = () => { $('#resultado').classList.remove('on'); ta.value = ''; ta.dispatchEvent(new Event('input')); window.scrollTo({top: 0, behavior: 'smooth'}); ta.focus(); };
+  $('#resultado').scrollIntoView({behavior: 'smooth', block: 'start'});
+  document.querySelectorAll('.vac').forEach((el, i) => setTimeout(() => {
+    el.classList.add('ver');
+    const c = el.querySelector('.val'); if (c) c.style.strokeDashoffset = 264 * (1 - c.dataset.v / 100);
+  }, 250 + i * 280));
+}
+
+$('#form').onsubmit = async e => {
+  e.preventDefault();
+  $('#error').classList.remove('on');
+  $('#resultado').classList.remove('on');
+  espera(true);
+  try {
+    const r = await fetch('/api/orientar', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({perfil: ta.value.trim()})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'No pudimos responder ahora.');
+    $('#cont').textContent = TOTAL; $('#barra').style.width = '100%';
+    espera(false); pintar(d);
+  } catch (err) {
+    espera(false);
+    $('#error').textContent = err.message || 'No pudimos responder ahora. Intenta de nuevo en un minuto.';
+    $('#error').classList.add('on');
+  }
+};
+</script>
+</body>
+</html>

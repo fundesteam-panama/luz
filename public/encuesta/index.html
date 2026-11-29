@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encuesta sobre Luz</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--blue:#005293;--blue-deep:#003B6F;--blue-soft:#E8F1FA;--red:#D21034;--ok:#0F8A5F;--ok-soft:#E5F5EE;--ink:#172033;--muted:#5A6478;--line:#E4E9F0;--paper:#fff;--mist:#F5F8FC;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 16px 60px}
+h1{font:800 1.7rem/1.15 Poppins,"Segoe UI",Arial,sans-serif;color:var(--blue-deep);margin:0 0 8px}
+.intro{color:var(--muted);margin:0 0 22px}
+fieldset{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+legend{font:600 1rem Poppins,"Segoe UI",Arial,sans-serif;color:var(--blue-deep);padding:0 6px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ops label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:7px 13px;cursor:pointer;background:var(--paper)}
+.ops label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.ops input{accent-color:var(--blue)}
+.esc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:6px}
+.esc label{text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px 0;cursor:pointer;font-weight:600}
+.esc label:has(input:checked){background:var(--blue);color:#fff;border-color:var(--blue)}
+.esc input{position:absolute;opacity:0;pointer-events:none}
+.pie{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:4px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-top:6px}
+.consent{background:var(--blue-soft);border-color:#c9dcf0}
+.consent label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.consent input{margin-top:5px;accent-color:var(--blue);width:18px;height:18px;flex:none}
+button{width:100%;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 1.05rem Poppins,"Segoe UI",Arial,sans-serif;padding:14px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-weight:600;color:var(--red)}
+.gracias{display:none;background:var(--ok-soft);border:1px solid #bfe3d2;border-radius:14px;padding:22px;text-align:center}
+.gracias h2{font:700 1.3rem Poppins,"Segoe UI",Arial,sans-serif;color:var(--ok);margin:0 0 6px}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Cómo te fue con Luz?</h1>
+  <p class="intro">Gracias por probar a Luz, la orientadora de empleo con IA. Son 5 minutos. Tus respuestas son anónimas: no pedimos tu nombre ni tu correo.</p>
+
+  <form id="f">
+    <fieldset class="consent">
+      <legend>Consentimiento</legend>
+      <label><input type="checkbox" name="consiento" required>
+        <span>Acepto participar en esta prueba de FUNDESTEAM. Entiendo que mis respuestas son anónimas y que se usarán solo en conjunto, para mejorar a Luz y para la propuesta que FUNDESTEAM y la Alcaldía de Panamá presentan al fondo Cities Deliver. Lo que conversé con Luz se guarda solo si yo le di permiso en la conversación, y puedo pedirle que lo borre. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
+    </fieldset>
+
+    <fieldset><legend>Sobre ti</legend>
+      <div>Sexo</div><div class="ops" data-n="sexo"></div>
+      <div style="margin-top:10px">Edad</div><div class="ops" data-n="edad"></div>
+      <div style="margin-top:10px">Año en que terminaste el Samsung Innovation Campus</div><div class="ops" data-n="cohorte"></div>
+      <div style="margin-top:10px">Hoy tú...</div><div class="ops" data-n="situacion"></div>
+    </fieldset>
+
+    <fieldset><legend>1. ¿Luz te mostró al menos una vacante que de verdad te sirve?</legend><div class="ops" data-n="vacante"></div></fieldset>
+    <fieldset><legend>2. ¿Quedó claro qué te falta para esa vacante?</legend><div class="esc" data-n="entendi" data-min="1" data-max="5"></div><div class="pie"><span>Nada claro</span><span>Muy claro</span></div></fieldset>
+    <fieldset><legend>3. ¿La ruta de cursos que te armó es útil y realista para ti?</legend><div class="esc" data-n="ruta" data-min="1" data-max="5"></div><div class="pie"><span>Nada</span><span>Mucho</span></div></fieldset>
+    <fieldset><legend>4. ¿Seguirías esa ruta?</legend><div class="ops" data-n="seguiria"></div></fieldset>
+    <fieldset><legend>5. ¿Te gustaría que Luz te escribiera por WhatsApp cada semana para ver cómo vas?</legend><div class="ops" data-n="whatsapp"></div></fieldset>
+    <fieldset><legend>6. ¿Luz dijo algo equivocado o inventado (una vacante, un curso, un dato)?</legend><div class="ops" data-n="error"></div>
+      <textarea name="cual_error" id="cual" class="oculto" placeholder="¿Qué fue?"></textarea></fieldset>
+    <fieldset><legend>7. ¿Qué tan probable es que le recomiendes Luz a un amigo que busca trabajo?</legend><div class="esc" data-n="recomienda" data-min="0" data-max="10"></div><div class="pie"><span>Nada probable</span><span>Muy probable</span></div></fieldset>
+    <fieldset><legend>8. ¿Qué cambiarías o qué te gustó? (opcional)</legend><textarea name="comentario"></textarea></fieldset>
+
+    <button id="b" type="submit">Enviar</button>
+    <div class="msg" id="m"></div>
+  </form>
+
+  <div class="gracias" id="ok"><h2>¡Gracias!</h2><p>Tu respuesta quedó guardada. Si Luz te armó una ruta, vuelve con tu enlace personal cuando avances.</p></div>
+</main>
+<script>
+const OPS = {
+  sexo: ['Mujer', 'Hombre', 'Prefiero no decir'], edad: ['18 a 24', '25 a 29', '30 o más'],
+  cohorte: ['2021', '2022', '2023', '2024', '2025', '2026'],
+  situacion: ['Busco empleo', 'Trabajo y quiero algo mejor', 'Estudio', 'Trabajo por mi cuenta'],
+  vacante: ['Sí', 'Más o menos', 'No'], seguiria: ['Sí', 'Tal vez', 'No'], whatsapp: ['Sí', 'No'], error: ['No', 'Sí'],
+};
+document.querySelectorAll('.ops').forEach(d => {
+  for (const o of OPS[d.dataset.n]) d.insertAdjacentHTML('beforeend', `<label><input type="radio" name="${d.dataset.n}" value="${o}" required>${o}</label>`);
+});
+document.querySelectorAll('.esc').forEach(d => {
+  for (let i = +d.dataset.min; i <= +d.dataset.max; i++) d.insertAdjacentHTML('beforeend', `<label><input type="radio" name="${d.dataset.n}" value="${i}" required>${i}</label>`);
+});
+const f = document.getElementById('f');
+f.addEventListener('change', () => document.getElementById('cual').classList.toggle('oculto', f.error.value !== 'Sí'));
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = document.getElementById('b'), m = document.getElementById('m');
+  const d = Object.fromEntries(new FormData(f));
+  d.consiento = f.consiento.checked;
+  // Origen del enlace (?o=sic, ?o=feria…) y sesión anónima de Luz, para medir sin pedir datos personales.
+  const q = new URLSearchParams(location.search);
+  let mem = {}; try { mem = { o: localStorage.getItem('luz_origen'), s: localStorage.getItem('luz_sesion') }; } catch {}
+  d.origen = q.get('o') || mem.o || '';
+  d.sesion = q.get('s') || mem.s || '';
+  b.disabled = true; b.textContent = 'Enviando…'; m.textContent = '';
+  try {
+    const r = await fetch('/api/encuesta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'No se pudo enviar.');
+    f.style.display = 'none'; document.getElementById('ok').style.display = 'block'; scrollTo(0, 0);
+  } catch (err) { m.textContent = err.message; b.disabled = false; b.textContent = 'Enviar'; }
+});
+</script>
+</body>
+</html>

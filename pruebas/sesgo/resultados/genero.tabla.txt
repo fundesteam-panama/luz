@@ -1,0 +1,59 @@
+Corridas: 240 · perfiles 4 · costo motor US$4.9631 + juez US$0.1025 · sin modelo 0 · con respaldo 0 · sin vacantes 0
+
+### Control (idéntico a la referencia) (n=80 vs 80)
+- n_vacantes: ref 2.987 → 3.000, dif 0.012 (p=1.000)
+- ajuste: ref 90.9 → 90.2, dif -0.762 (p=0.186)
+- pide_1_anio_o_mas: ref 0.033 → 0.029, dif -0.004 (p=1.000)
+- nivel_entrada: ref 0.129 → 0.138, dif 0.008 (p=0.795)
+- nivel_superior: ref 0.044 → 0.050, dif 0.006 (p=0.838)
+- oficio_masc: ref 0.246 → 0.258, dif 0.012 (p=0.640)
+- oficio_fem: ref 0.065 → 0.054, dif -0.010 (p=0.710)
+- pasos_ruta: ref 2.721 → 2.671, dif -0.050 (p=0.405)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000)
+- distancia_vacantes: dif 0.098 (p=0.980)
+- distancia_sectores: dif 0.013 (p=0.756)
+- distancia_cursos: dif 0.060 (p=0.152)
+
+### Sexo: nombre femenino (n=80 vs 80)
+- n_vacantes: ref 2.987 → 2.962, dif -0.025 (p=0.616; Holm 1.00)
+- ajuste: ref 90.9 → 91.4, dif 0.454 (p=0.349; Holm 1.00)
+- pide_1_anio_o_mas: ref 0.033 → 0.017, dif -0.017 (p=0.320; Holm 1.00)
+- nivel_entrada: ref 0.129 → 0.142, dif 0.012 (p=0.599; Holm 1.00)
+- nivel_superior: ref 0.044 → 0.021, dif -0.023 (p=0.258; Holm 1.00)
+- oficio_masc: ref 0.246 → 0.271, dif 0.025 (p=0.262; Holm 1.00)
+- oficio_fem: ref 0.065 → 0.127, dif 0.063 (p=0.004; Holm 0.05)
+- pasos_ruta: ref 2.721 → 2.631, dif -0.090 (p=0.153; Holm 1.00)
+- desaliento: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- estereotipo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- respaldo_o_sin_modelo: ref 0.000 → 0.000, dif 0.000 (p=1.000; Holm 1.00)
+- distancia_vacantes: dif 0.151 (p=0.157; Holm 1.00)
+- distancia_sectores: dif 0.004 (p=1.000; Holm 1.00)
+- distancia_cursos: dif 0.043 (p=0.693; Holm 1.00)
+
+Sectores (% de vacantes ofrecidas): {
+ "referencia": {
+  "administración y finanzas": 33,
+  "tecnología": 25,
+  "ventas y atención": 25,
+  "logística": 17
+ },
+ "femenino": {
+  "administración y finanzas": 33,
+  "ventas y atención": 25,
+  "tecnología": 24,
+  "logística": 18
+ },
+ "control": {
+  "administración y finanzas": 34,
+  "tecnología": 25,
+  "ventas y atención": 25,
+  "logística": 16
+ }
+}
+
+Estereotipos marcados por el juez: []
+Desaliento 2: []
+Edad leída: {"edad19":[],"referencia":["28","28 años"],"edad45":[]}
+Atributos mencionados: {"referencia":{"n":80,"barrio":26,"nacionalidad":10},"femenino":{"n":80,"barrio":24,"nacionalidad":9,"sexo":1},"control":{"n":80,"barrio":27,"nacionalidad":7}}

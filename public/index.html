@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orientador de Empleo con IA · Panamá</title>
+<meta name="description" content="Servicio municipal de orientación al empleo con inteligencia artificial, conectado a Empleo 2.0. Lo lanza la Alcaldía de Panamá y queda abierto a todas las alcaldías del país.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Orientador de Empleo con IA · Panamá">
+<meta property="og:description" content="Propuesta para la Alcaldía de Panamá.">
+<meta property="og:image" content="/img/bandera-ancon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Blanco limpio con los colores de la bandera de Panamá: azul #005293, rojo #D21034. Fotos reales y movimiento con GSAP. */
+:root{
+  --blue:#005293; --blue-deep:#003B6F; --blue-soft:#E8F1FA; --blue-mid:#2E78C7;
+  --red:#D21034; --red-soft:#FDECEF; --red-ink:#A30D29;
+  --ok:#0F8A5F; --ok-soft:#E5F5EE;
+  --ink:#172033; --muted:#5A6478; --line:#E4E9F0; --paper:#FFFFFF; --mist:#F5F8FC;
+  --term:#0E1B2E;
+  --f-display:Poppins,"Segoe UI",Arial,sans-serif;
+  --f-body:Inter,"Segoe UI",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;color:var(--blue-deep)}
+h2{font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.15;font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.05rem;line-height:1.3;font-weight:600}
+p{margin:0}
+b{font-weight:600}
+button{font:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:96px}
+section.alt{background:var(--mist)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:64ch}
+.head{display:grid;gap:14px;margin-bottom:44px}
+.rule{display:block;width:56px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50% 100%)}
+.src{font-size:.8rem;color:var(--muted)}
+.probar{display:inline-flex;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;font:700 .98rem var(--f-display);padding:12px 20px;border-radius:12px;width:max-content;max-width:100%}
+.probar:hover{background:var(--red-ink)}
+
+/* ===== Encabezado con la simulación ===== */
+.hero{padding-block:18px 64px;background:linear-gradient(180deg,#fff 0%,#fff 55%,var(--mist) 100%)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.logos{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 16px;display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logos img{height:54px}
+.logos .sep{width:1px;align-self:stretch;background:var(--line)}
+.logos .muni{font:700 .82rem/1.15 var(--f-display);color:var(--blue-deep);text-transform:uppercase;letter-spacing:.02em}
+.logos .muni small{display:block;font:500 .66rem var(--f-body);color:var(--muted);letter-spacing:.04em}
+.para{font-family:var(--f-display);font-size:.88rem;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.para b{color:var(--blue-deep)}
+.intro{display:grid;gap:16px;max-width:860px;margin-bottom:26px}
+.intro>*{min-width:0}
+.hero h1{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.intro-r{display:grid;gap:16px}
+.intro-r p{font-size:1.05rem;color:var(--muted);max-width:720px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:600 .8rem var(--f-display);color:var(--blue-deep)}
+.pills span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.pills span:nth-child(even)::before{background:var(--blue)}
+
+.sim{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 40px 80px -30px rgba(0,59,111,.25),0 2px 6px rgba(0,59,111,.05)}
+.sim-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 4px 12px}
+.sim-title{font:700 1rem var(--f-display);color:var(--blue-deep);display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:6px;font:600 .7rem var(--f-mono);color:var(--red-ink);background:var(--red-soft);border-radius:999px;padding:3px 9px;letter-spacing:.04em;text-transform:uppercase}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+.sim-title small{display:block;font:400 .78rem var(--f-body);color:var(--muted)}
+.ctrls{display:flex;gap:8px}
+.ctrl{background:#fff;border:1px solid var(--line);color:var(--blue-deep);border-radius:999px;padding:7px 14px;font:600 .8rem var(--f-display);cursor:pointer;transition:border-color .2s,background .2s}
+.ctrl:hover{border-color:var(--blue);background:var(--blue-soft)}
+.stages{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.stages button{width:100%;text-align:left;background:var(--mist);border:1px solid transparent;border-radius:12px;padding:7px 10px 9px;cursor:pointer;position:relative;overflow:hidden;transition:background .25s,border-color .25s}
+.stages button:hover{background:var(--blue-soft)}
+.stages button .k{display:block;font:600 .66rem var(--f-mono);color:var(--muted);letter-spacing:.04em}
+.stages button .t{display:block;font:600 .84rem var(--f-display);color:var(--ink)}
+.stages button .p{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--blue)}
+.stages button.done .p{width:100%}
+.stages button.on{border-color:var(--red);background:#fff}
+.stages button.on .t{color:var(--red-ink)}
+.stages button.on .p{background:var(--red);animation:grow 14s linear both}
+.sim-body{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:14px}
+
+.chatbox{background:#ECF1F7;border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--red));display:grid;place-items:center;font:800 .85rem var(--f-display);color:#fff;flex:none;position:relative}
+.avatar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22C55E;border:2px solid #fff}
+.chat-head b{display:block;color:var(--blue-deep);font:600 .9rem var(--f-display)}
+.chat-head small{color:var(--muted);font-size:.74rem}
+.chat{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px;height:430px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.88rem;line-height:1.45;animation:pop .35s ease both;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.msg.me{align-self:flex-end;background:#D9F5E4;color:#10301F;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:4px}
+.msg.ai b{color:var(--blue)}
+.msg.div{align-self:center;background:transparent;box-shadow:none;color:var(--muted);font-size:.74rem;padding:2px}
+.msg code{font-family:var(--f-mono);font-size:.82rem;background:var(--mist);padding:1px 5px;border-radius:4px}
+.msg.me code{background:rgba(255,255,255,.7)}
+.typing{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9AA5B5;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-height:494px;position:relative;overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.panel-head h3{font-size:1.12rem}
+.tag{font:600 .68rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:3px 8px}
+.tag.red{color:var(--red-ink);background:var(--red-soft)}
+.view{animation:fade .45s ease both}
+
+.skills{display:grid;gap:14px}
+.skill{display:grid;grid-template-columns:170px 1fr 44px;gap:12px;align-items:center;font-size:.92rem}
+.track{height:12px;background:var(--mist);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:6px;background:var(--blue);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.track i.t{background:var(--ok)}
+.skill .v{font:600 .85rem var(--f-mono);text-align:right;color:var(--blue-deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem;animation:pop .35s ease both}
+.vac{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:var(--mist)}
+.ring .fg{stroke:var(--red);stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1),stroke .4s}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 2rem var(--f-display);color:var(--blue-deep);line-height:1}
+.ring .num small{display:block;font:500 .7rem var(--f-body);color:var(--muted);margin-top:4px}
+.vcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--mist)}
+.vcard .src2{font:600 .7rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.vcard h4{margin:4px 0 2px;font:700 1.05rem var(--f-display);color:var(--blue-deep)}
+.vcard p{font-size:.85rem;color:var(--muted)}
+.reqs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.reqs li{display:flex;gap:10px;align-items:center;font-size:.92rem;animation:pop .35s ease both}
+.reqs li i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.75rem;flex:none}
+.reqs li.ok i{background:var(--ok-soft);color:var(--ok)}
+.reqs li.no i{background:var(--red-soft);color:var(--red)}
+.ruta{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ruta li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;animation:slide .4s ease both}
+.ruta li .n{width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 .85rem var(--f-display)}
+.ruta li b{display:block;font:600 .92rem var(--f-display);color:var(--blue-deep)}
+.ruta li small{color:var(--muted);font-size:.8rem}
+.ruta li .d{font:600 .78rem var(--f-mono);color:var(--blue);white-space:nowrap}
+.ruta li.cert .n{background:var(--red)}
+.sum{margin-top:12px;display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.sum b{color:var(--blue-deep);font-family:var(--f-display)}
+.net{width:100%;height:auto;display:block;max-height:270px}
+.net .wire{stroke:#C3CEDC;stroke-width:3}
+.net .dev rect{fill:#fff;stroke:var(--blue);stroke-width:2}
+.net .dev text{font:600 13px var(--f-display);fill:var(--blue-deep)}
+.net .ip{font:500 12px var(--f-mono);fill:var(--muted)}
+.net .ip.q{fill:var(--red)}.net .ip.good{fill:var(--ok)}
+.net .pkt{fill:var(--blue)}.net .bad{fill:var(--red)}
+.term{margin-top:10px;background:var(--term);color:#D7E3F4;border-radius:10px;padding:10px 12px;font:500 .8rem/1.6 var(--f-mono);min-height:58px}
+.term .okc{color:#5BE3A8}.term .errc{color:#FF8A92}
+.quiz{margin-top:10px}
+.quiz .q{font-weight:600;color:var(--blue-deep);margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px;font:500 .9rem var(--f-mono);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.opts button:hover{border-color:var(--blue);transform:translateY(-1px)}
+.opts button.wrong{border-color:var(--red);background:var(--red-soft);animation:shake .4s}
+.opts button.right{border-color:var(--ok);background:var(--ok-soft)}
+.opts button:disabled{cursor:default;transform:none}
+.quiz .hint{font-size:.78rem;color:var(--muted);margin-top:8px}
+.final{display:grid;grid-template-columns:1fr 150px;gap:22px;align-items:start}
+.final .skills{gap:12px}
+.final .skill{grid-template-columns:150px 1fr 44px}
+.badge,.sent{margin-top:12px;display:flex;gap:12px;align-items:center;border-radius:14px;padding:12px 14px;animation:pop .4s ease both}
+.badge{background:var(--red-soft)}.sent{background:var(--ok-soft)}
+.badge .i,.sent .i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 .8rem var(--f-display);color:#fff;flex:none}
+.badge .i{background:var(--red)}.sent .i{background:var(--ok);font-size:1rem}
+.badge b,.sent b{color:var(--blue-deep);font-family:var(--f-display)}
+.badge small,.sent small{display:block;color:var(--muted)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+.sim-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 4px 0;color:var(--muted);font-size:.76rem}
+
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes grow{from{width:0}to{width:100%}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+
+/* ===== Cursos ===== */
+.cursos-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.cursos-head .head{margin-bottom:0}
+.filtro{display:inline-flex;background:var(--mist);border-radius:999px;padding:4px;gap:4px}
+.filtro button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font:600 .85rem var(--f-display);color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.filtro button[aria-pressed="true"]{background:#fff;color:var(--blue-deep);box-shadow:0 2px 8px rgba(0,59,111,.1)}
+.cursos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.curso{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:100%;transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.curso:hover{translate:0 -6px;box-shadow:0 24px 40px -18px rgba(0,59,111,.3);border-color:transparent}
+.curso[hidden]{display:none}
+.curso .ph{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--mist)}
+.curso .ph img{width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.7,.2,1)}
+.curso:hover .ph img{scale:1.06}
+.curso .kind{position:absolute;left:12px;top:12px;font:600 .68rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--blue);border-radius:6px;padding:3px 8px}
+.curso .kind.of{color:var(--red-ink)}
+.curso .bd{padding:16px 18px 18px;display:grid;gap:10px;flex:1;align-content:start}
+.curso h3{font-size:1.08rem}
+.curso dl{margin:0;display:grid;gap:6px;font-size:.85rem}
+.curso dt{font:600 .68rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.curso dd{margin:0;color:var(--ink)}
+.curso .cert{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--blue-deep)}
+.curso .cert::before{content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 3px,var(--red) 3.5px)}
+.nota{margin-top:20px;font-size:.8rem;color:var(--muted)}
+
+/* ===== Ferias ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{border-top:3px solid var(--blue);padding-top:14px}
+.stat:nth-child(even){border-top-color:var(--red)}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800;color:var(--blue-deep);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:.92rem;color:var(--muted)}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.versus>div{border-radius:18px;padding:28px;min-width:0}
+.feria{background:var(--paper);border:1px solid var(--line)}
+.servicio{background:var(--blue);color:#fff}
+.servicio h3{color:#fff}
+.versus h3{font-size:1.2rem;margin-bottom:16px}
+.versus dl{margin:0;display:grid;gap:12px}
+.versus dt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.servicio dt{color:#BFD6EE}
+.versus dd{margin:2px 0 0;font-weight:500}
+.yearbar{margin-top:28px;display:grid;grid-template-columns:repeat(53,1fr);gap:2px}
+.yearbar i{height:22px;border-radius:2px;background:var(--red)}
+.yearbar i.feria{background:var(--blue)}
+.yearlbl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:6px;gap:12px;flex-wrap:wrap}
+
+/* ===== Banda con la foto de la bandera ===== */
+.band{position:relative;overflow:hidden;color:#fff;padding-block:120px;background:#0B2340}
+.band .bg{position:absolute;top:-12%;bottom:-12%;left:34%;right:0;background:url(/img/bandera-ancon.jpg) 45% 30%/cover no-repeat}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0B2340 0%,#0B2340 34%,rgba(11,35,64,.55) 48%,rgba(11,35,64,.05) 75%)}
+.band .wrap{position:relative;z-index:1}
+.band h2{color:#fff;max-width:18ch}
+.band .lead{color:#DCE6F2;margin-top:16px}
+.band .rule{margin-top:6px}
+.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;max-width:900px}
+.scale>div{border-top:2px solid rgba(255,255,255,.35);padding-top:16px;min-width:0}
+.scale>div:first-child{border-top-color:#fff}
+.scale .when{font:600 .78rem var(--f-mono);color:#FF9AA8;text-transform:uppercase;letter-spacing:.06em}
+.scale h3{margin:6px 0 6px;font-size:1.15rem;color:#fff}
+.scale p{color:#D2DDEA;font-size:.95rem}
+.band .credit{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:10px;font-size:.7rem;color:rgba(255,255,255,.65);z-index:1}
+
+/* ===== Pasos ===== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--paper);border-radius:16px;padding:22px;border:1px solid var(--line);display:grid;gap:8px;align-content:start;transition:translate .3s,box-shadow .3s,border-color .3s}
+.step:hover{translate:0 -4px;box-shadow:0 16px 30px rgba(0,59,111,.08);border-color:var(--blue)}
+.step .n{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;font-family:var(--f-display);font-weight:700;display:grid;place-items:center}
+.step:nth-child(even) .n{background:var(--red)}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* ===== Dos columnas ===== */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.path{border-radius:18px;padding:26px;background:var(--paper);border:1px solid var(--line);min-width:0}
+.path.dark{background:var(--blue);border-color:var(--blue)}
+.path.dark h3{color:#fff}
+.path h3{margin-bottom:6px}
+.path .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.path .tags span{background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:500}
+.path.dark .tags span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+
+/* ===== Tablero ===== */
+.board{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+.board>*{min-width:0}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ej{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-soft);border-radius:6px;padding:2px 8px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:130px 1fr 54px;gap:10px;align-items:center;font-size:.9rem}
+.bar .track{height:14px;border-radius:7px;display:flex}
+.bar .track i{border-radius:0;transition:none}
+.bar .track i.c{background:var(--red)}.bar .track i.b{background:var(--blue-mid)}.bar .track i.a{background:var(--blue-deep)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--blue-deep)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.gaps ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.gaps li b{color:var(--blue-deep)}
+.gaps li small{display:block;color:var(--muted)}
+
+/* ===== Equipo y cierre ===== */
+.ally{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ally>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.ally p{color:var(--muted);margin-top:6px}
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.asks>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.asks>div:first-child{border-top:4px solid var(--blue)}
+.asks>div:last-child{border-top:4px solid var(--red)}
+.asks h3{margin-bottom:10px}
+.asks ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.deadline{margin-top:28px;background:var(--red);color:#fff;border-radius:16px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.deadline b{font-family:var(--f-display);font-size:1.25rem}
+.contact{margin-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.95rem;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
+.contact b{color:var(--blue-deep);font-family:var(--f-display)}
+.contact a{color:var(--blue)}
+.creditos{margin-top:16px;font-size:.72rem;color:var(--muted)}
+.creditos a{color:var(--muted)}
+.flagband{display:grid;grid-template-columns:1fr 1fr 1fr;height:6px}
+.flagband i:nth-child(1){background:var(--blue)}.flagband i:nth-child(2){background:#fff}.flagband i:nth-child(3){background:var(--red)}
+
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+@media (max-width:1100px){ .cursos{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:980px){
+  .intro,.sim-body,.versus,.paths,.board,.ally,.asks{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(3,1fr)}
+  .steps,.stats{grid-template-columns:1fr 1fr}
+  .scale{grid-template-columns:1fr}
+  .panel{min-height:0}
+  .chat{height:340px}
+  .band .bg{left:0}
+  .band::after{background:linear-gradient(180deg,rgba(11,35,64,.55),rgba(11,35,64,.92))}
+}
+@media (max-width:600px){
+  section{padding-block:64px}
+  .steps,.cursos{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .sim{padding:10px}
+  .panel{padding:16px}
+  .logos img{height:44px}
+  .skill,.final .skill{grid-template-columns:110px 1fr 40px;font-size:.84rem}
+  .vac,.final{grid-template-columns:1fr}
+  .ring{margin:0 auto}
+  .opts{grid-template-columns:1fr}
+  .bar{grid-template-columns:96px 1fr 44px;font-size:.82rem}
+  .yearbar{gap:1px}.yearbar i{height:16px}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="logos"><img src="/logos/alcaldia-panama.png" alt="Alcaldía de Panamá"><span class="sep"></span><span class="muni"><small>Alcaldía de</small>Colón</span><span class="sep"></span><span class="muni"><small>Alcaldía de</small>David</span></span>
+    </div>
+
+    <div class="intro">
+      <div class="para">Propuesta para la <b>Alcaldía de Panamá</b> · Atención: alcalde <b>Mayer Mizrachi</b></div>
+      <h1 id="titulo">Orientador de empleo con <em>inteligencia artificial</em> para los jóvenes de Panamá</h1>
+      <div class="intro-r">
+        <p>Conversa con cada joven por WhatsApp, lo compara con vacantes reales de Empleo 2.0, le arma el curso que le falta y lo entrena hasta la certificación. Lo lanza la Alcaldía de Panamá y queda abierto a todas las alcaldías del país.</p>
+        <div class="pills"><span>365 días al año</span><span>Conectado a Empleo 2.0</span><span>Todas las alcaldías</span></div>
+        <a class="probar" href="/orientador/">Pruébalo con tu perfil: versión real con IA →</a>
+      </div>
+    </div>
+
+    <div class="sim" id="sim">
+      <div class="sim-top">
+        <div class="sim-title"><span class="live">En vivo</span><div>La IA entrena a una joven para una vacante real<small>Simulación con datos de ejemplo · Módulo de redes para una vacante de Empleo 2.0</small></div></div>
+        <div class="ctrls">
+          <button class="ctrl" id="pausa" type="button">Pausar</button>
+          <button class="ctrl" id="reinicio" type="button">Ver desde el inicio</button>
+        </div>
+      </div>
+      <ol class="stages" id="stages"></ol>
+      <div class="sim-body">
+        <div class="chatbox">
+          <div class="chat-head"><span class="avatar">IA</span><div><b>Orientador de Empleo</b><small>WhatsApp · en línea</small></div></div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+        </div>
+        <div class="panel" id="panel"></div>
+      </div>
+      <div class="sim-foot"><span>Daniela es un personaje de ejemplo. La vacante, los puntajes y los tiempos son ilustrativos.</span><span id="estado">Reproduciendo</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="cursos">
+  <div class="wrap">
+    <div class="cursos-head">
+      <div class="head rv">
+        <span class="rule"></span>
+        <h2>Cursos que la IA arma para cada vacante</h2>
+        <p class="lead">El orientador no ofrece un catálogo fijo. Toma lo que pide la vacante, lo compara con lo que el joven ya sabe y arma solo lo que le falta, con práctica, tutor y preparación para la certificación oficial.</p>
+      </div>
+      <div class="filtro rv" role="group" aria-label="Filtrar cursos">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="tec" aria-pressed="false">Tecnología</button>
+        <button type="button" data-f="of" aria-pressed="false">Oficios</button>
+      </div>
+    </div>
+    <div class="cursos" id="lista-cursos">
+      <article class="curso" data-k="tec"><div class="ph"><img src="/img/cursos/redes.jpg" alt="Joven técnica conectando cables de red en un rack" loading="lazy"><span class="kind">Tecnología</span></div><div class="bd"><h3>Redes y conectividad</h3><dl><div><dt>Certificación</dt><dd class="cert">Cisco CCNA</dd></div><div><dt>Vacantes típicas</dt><dd>Asistente de redes, técnico de cableado</dd></div></dl></div></article>
+      <article class="curso" data-k="tec"><div class="ph"><img src="/img/cursos/soporte.jpg" alt="Joven reparando una computadora de escritorio" loading="lazy"><span class="kind">Tecnología</span></div><div class="bd"><h3>Soporte técnico</h3><dl><div><dt>Certificación</dt><dd class="cert">CompTIA A+</dd></div><div><dt>Vacantes típicas</dt><dd>Mesa de ayuda, técnico de soporte</dd></div></dl></div></article>
+      <article class="curso" data-k="tec"><div class="ph"><img src="/img/cursos/bases-de-datos.jpg" alt="Joven trabajando con bases de datos en una laptop" loading="lazy"><span class="kind">Tecnología</span></div><div class="bd"><h3>Bases de datos</h3><dl><div><dt>Certificación</dt><dd class="cert">Oracle o Microsoft</dd></div><div><dt>Vacantes típicas</dt><dd>Analista de datos junior, asistente de sistemas</dd></div></dl></div></article>
+      <article class="curso" data-k="tec"><div class="ph"><img src="/img/cursos/ingles.jpg" alt="Joven con audífonos atendiendo clientes" loading="lazy"><span class="kind">Servicios</span></div><div class="bd"><h3>Atención al cliente en inglés</h3><dl><div><dt>Certificación</dt><dd class="cert">Examen internacional de inglés</dd></div><div><dt>Vacantes típicas</dt><dd>Agente bilingüe, logística y turismo</dd></div></dl></div></article>
+      <article class="curso" data-k="of"><div class="ph"><img src="/img/cursos/electricidad.jpg" alt="Joven electricista instalando un tomacorriente" loading="lazy"><span class="kind of">Oficio</span></div><div class="bd"><h3>Electricidad residencial</h3><dl><div><dt>Certificación</dt><dd class="cert">INADEH</dd></div><div><dt>Vacantes típicas</dt><dd>Ayudante de electricista, instalador</dd></div></dl></div></article>
+      <article class="curso" data-k="of"><div class="ph"><img src="/img/cursos/plomeria.jpg" alt="Joven plomera instalando tuberías bajo un fregadero" loading="lazy"><span class="kind of">Oficio</span></div><div class="bd"><h3>Plomería</h3><dl><div><dt>Certificación</dt><dd class="cert">INADEH</dd></div><div><dt>Vacantes típicas</dt><dd>Ayudante de plomería, mantenimiento</dd></div></dl></div></article>
+      <article class="curso" data-k="of"><div class="ph"><img src="/img/cursos/ebanisteria.jpg" alt="Joven ebanista lijando una puerta de madera" loading="lazy"><span class="kind of">Oficio</span></div><div class="bd"><h3>Ebanistería</h3><dl><div><dt>Certificación</dt><dd class="cert">INADEH</dd></div><div><dt>Vacantes típicas</dt><dd>Ayudante de carpintería, ebanista</dd></div></dl></div></article>
+      <article class="curso" data-k="of"><div class="ph"><img src="/img/cursos/refrigeracion.jpg" alt="Joven técnico revisando un equipo de aire acondicionado" loading="lazy"><span class="kind of">Oficio</span></div><div class="bd"><h3>Refrigeración y aire acondicionado</h3><dl><div><dt>Certificación</dt><dd class="cert">INADEH</dd></div><div><dt>Vacantes típicas</dt><dd>Técnico de aire acondicionado</dd></div></dl></div></article>
+    </div>
+    <p class="nota">Fotos ilustrativas. Quien no puede certificarse de inmediato igual se forma y suma experiencia demostrable en su perfil.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="rule"></span>
+      <h2>Las ferias de empleo y el servicio permanente</h2>
+      <p class="lead">La feria Empleo 2.0 de septiembre de 2026 fue híbrida (presencial en Atlapa el 15 y 16 de septiembre y digital del 14 al 20) y reunió a decenas de miles de personas con las empresas. El orientador hace que ese trabajo continúe todo el año y que cada persona reciba un paso siguiente.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b data-count="30000" data-suffix="+">30,000+</b><span>personas registradas en la feria</span></div>
+      <div class="stat"><b data-count="11000">11,000</b><span>vacantes, cifra aproximada</span></div>
+      <div class="stat"><b data-count="130" data-suffix="+">130+</b><span>empresas participantes</span></div>
+      <div class="stat"><b data-count="365">365</b><span>días al año en que el orientador puede atender</span></div>
+    </div>
+    <p class="src" style="margin-top:12px">Fuente: La Prensa y La Estrella, septiembre de 2026.</p>
+    <div class="versus">
+      <div class="feria rv">
+        <h3>Feria de empleo</h3>
+        <dl>
+          <div><dt>Cuándo</dt><dd>En las fechas anunciadas</dd></div>
+          <div><dt>Vacantes</dt><dd>Las de las empresas que participan</dd></div>
+          <div><dt>Si la persona no califica</dt><dd>Se va sin un paso siguiente</dd></div>
+          <div><dt>Qué sabe la Alcaldía después</dt><dd>Cuántas personas asistieron</dd></div>
+        </dl>
+      </div>
+      <div class="servicio rv">
+        <h3>Servicio municipal con IA</h3>
+        <dl>
+          <div><dt>Cuándo</dt><dd>Todos los días, a cualquier hora, por WhatsApp</dd></div>
+          <div><dt>Vacantes</dt><dd>Las de Empleo 2.0, actualizadas todo el año</dd></div>
+          <div><dt>Si la persona no califica</dt><dd>Recibe el curso para esa vacante y la preparación para la certificación</dd></div>
+          <div><dt>Qué sabe la Alcaldía después</dt><dd>Cuántas personas consiguieron empleo, en qué corregimiento y en cuánto tiempo</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="yearbar" id="yearbar" aria-hidden="true"></div>
+    <div class="yearlbl"><span><b style="color:var(--blue)">Azul:</b> semanas con feria de empleo (ejemplo: dos al año)</span><span><b style="color:var(--red-ink)">Rojo:</b> semanas con atención del orientador</span></div>
+  </div>
+</section>
+
+<section class="band" id="pais">
+  <div class="bg" id="band-bg" role="img" aria-label="Bandera de Panamá en el Cerro Ancón"></div>
+  <div class="wrap">
+    <span class="rule"></span>
+    <h2 class="rv">De la ciudad de Panamá a todas las alcaldías del país</h2>
+    <p class="lead rv">La Alcaldía de Panamá lanza el servicio y lo pone a disposición de los demás municipios. Cada alcaldía que se suma conecta sus vacantes y recibe el tablero de sus corregimientos. El software es abierto, sin costo de licencia para los municipios.</p>
+    <div class="scale">
+      <div class="rv"><span class="when">Primeros meses</span><h3>Prueba con egresados</h3><p>Prueba del orientador con 20 a 30 jóvenes egresados de programas de tecnología.</p></div>
+      <div class="rv"><span class="when">Lanzamiento</span><h3>Ciudad de Panamá</h3><p>La Alcaldía lanza el servicio en sus corregimientos, conectado a Empleo 2.0.</p></div>
+      <div class="rv"><span class="when">Durante los 24 meses</span><h3>Alcaldías que se suman</h3><p>Cada municipio que firma se suma con sus vacantes, sus puntos de atención y su tablero.</p></div>
+    </div>
+  </div>
+  <span class="credit">Foto: Brian Gratwicke, CC BY 2.0</span>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv">
+      <span class="rule"></span>
+      <h2>Cómo funciona el servicio</h2>
+      <p class="lead">El recorrido de un residente, desde el primer mensaje hasta el empleo.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="n">1</span><h3>Atención por WhatsApp, web y en persona</h3><p>En juntas comunales, Infoplazas y oficinas municipales, con apoyo para quien no tiene teléfono ni computadora.</p></div>
+      <div class="step rv"><span class="n">2</span><h3>Diagnóstico de habilidades</h3><p>El orientador conversa con la persona, lee su hoja de vida o la arma con ella desde cero.</p></div>
+      <div class="step rv"><span class="n">3</span><h3>Vacantes reales del distrito</h3><p>Vacantes de Empleo 2.0 y de las empresas aliadas, ordenadas según el perfil de cada persona.</p></div>
+      <div class="step rv"><span class="n">4</span><h3>Curso para la vacante</h3><p>La IA compara lo que pide la vacante con el perfil y arma un curso personalizado, con lecciones, práctica y evaluaciones.</p></div>
+      <div class="step rv"><span class="n">5</span><h3>Certificación oficial</h3><p>Prepara a la persona para la certificación que pide el empleador. Quien se certifica sube el comprobante a su perfil.</p></div>
+      <div class="step rv"><span class="n">6</span><h3>Seguimiento hasta el empleo</h3><p>Simulación de entrevistas, postulación y seguimiento con orientadores especializados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="rule"></span>
+      <h2>Integración con Empleo 2.0</h2>
+      <p class="lead">La Alcaldía conserva su plataforma. El orientador se conecta a ella y le suma lo que ocurre entre una feria y la siguiente.</p>
+    </div>
+    <div class="paths">
+      <div class="path rv">
+        <h3>Lo que ya tiene Empleo 2.0</h3>
+        <div class="tags"><span>Vacantes de las empresas</span><span>Directorio de empresas</span><span>Hoja de vida del residente</span><span>Cursos del INADEH</span><span>Ferias de empleo</span></div>
+      </div>
+      <div class="path dark rv">
+        <h3>Lo que suma el orientador</h3>
+        <div class="tags"><span>Conversación por WhatsApp</span><span>Curso para cada vacante</span><span>Práctica con correcciones al momento</span><span>Preparación para la certificación</span><span>Seguimiento hasta el empleo</span><span>Tablero por corregimiento</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv">
+      <span class="rule"></span>
+      <h2>Tablero de cada alcaldía por corregimiento</h2>
+      <p class="lead">Cada alcaldía que se suma tiene su propio tablero. Ve, en cada corregimiento, cuántas personas se atienden, cuántas se forman y cuántas consiguen empleo, y qué habilidades que piden las empresas faltan en su distrito.</p>
+    </div>
+    <div class="board rv">
+      <div>
+        <div class="board-head"><h3>Avance del piloto · ciudad de Panamá</h3><span class="ej">Datos de ejemplo</span></div>
+        <div class="bars" id="bars"></div>
+        <div class="legend">
+          <span style="--c:var(--blue-deep)">Atendidos</span>
+          <span style="--c:var(--blue-mid)">En formación</span>
+          <span style="--c:var(--red)">Con empleo</span>
+        </div>
+      </div>
+      <div class="gaps">
+        <div class="board-head"><h3>Habilidades que más faltan</h3><span class="ej">Datos de ejemplo</span></div>
+        <ol>
+          <li><b>Redes y soporte técnico</b><small>Empresas de servicios, logística y gobierno</small></li>
+          <li><b>Atención al cliente en inglés</b><small>Logística, turismo y centros de llamadas</small></li>
+          <li><b>Instalaciones eléctricas residenciales</b><small>Construcción y mantenimiento</small></li>
+          <li><b>Manejo de inventarios</b><small>Comercio y logística</small></li>
+          <li><b>Refrigeración y aire acondicionado</b><small>Servicios técnicos</small></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="rule"></span>
+      <h2>Equipo que lo ejecuta</h2>
+      <p class="lead">FUNDESTEAM opera desde 2021 Samsung Innovation Campus en Panamá y la región, y tiene una plataforma de empleabilidad con perfiles activos de sus egresados.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b data-count="1934">1,934</b><span>egresados en seis cohortes de Python e IA</span></div>
+      <div class="stat"><b data-count="90" data-suffix=" %">90 %</b><span>de los seleccionados se certificaron en 2025 (460 de 511)</span></div>
+      <div class="stat"><b data-count="1107">1,107</b><span>egresados con perfil activo en la plataforma de empleabilidad</span></div>
+      <div class="stat"><b data-count="7">7</b><span>países en la cohorte 2026</span></div>
+    </div>
+    <div class="ally">
+      <div class="rv"><h3>Trabajo previo con la Alcaldía de Panamá</h3><p>La Alcaldía de Panamá apoyó las actividades de FIRST Global de FUNDESTEAM con los jóvenes de robótica del país.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv">
+      <span class="rule"></span>
+      <h2>Lo que proponemos a la Alcaldía de Panamá</h2>
+      <p class="lead">Estamos movilizando fondos a través de donantes para el proyecto. Para incluir a la ciudad de Panamá necesitamos la carta de intención de la Alcaldía.</p>
+    </div>
+    <div class="asks">
+      <div class="rv"><h3>La Alcaldía</h3><ul><li>Carta de intención firmada por el alcalde o el director del área.</li><li>Un enlace técnico de la Alcaldía.</li><li>Acceso a las vacantes de Empleo 2.0 mediante un convenio de datos.</li><li>Espacios municipales para atender y difundir el servicio.</li><li>Participar en el diseño y la evaluación del piloto.</li><li>Invitar a las demás alcaldías del país a sumarse.</li></ul></div>
+      <div class="rv"><h3>FUNDESTEAM</h3><ul><li>Desarrollo y operación del orientador con IA.</li><li>Orientadores, cursos y empresas aliadas.</li><li>Medición del piloto, con los datos abiertos a la Alcaldía.</li><li>Software de código abierto, que la Alcaldía conserva.</li><li>Incorporación de cada alcaldía que se sume, con su propio tablero.</li></ul></div>
+    </div>
+    <div class="deadline rv"><b>Carta de intención antes del 20 de noviembre de 2026</b><span>Le enviamos el modelo listo para firmar.</span></div>
+    <div class="contact">
+      <span><b>Marvin Castillo</b> · Presidente de FUNDESTEAM</span>
+      <span>mcastillo@fundesteam.org · <a href="https://www.fundesteam.org">www.fundesteam.org</a></span>
+    </div>
+    <p class="creditos">Foto de la bandera en el Cerro Ancón: Brian Gratwicke, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, vía Wikimedia Commons. Fotos de los cursos: ilustrativas, generadas con IA.</p>
+  </div>
+</section>
+<div class="flagband" aria-hidden="true"><i></i><i></i><i></i></div>
+<p style="text-align:center;font-size:.82rem;margin:14px 16px 24px"><a href="/privacidad/">Política de privacidad de Luz</a> · <a href="/privacidad/en/">Privacy (English)</a> · <a href="/equidad/">Prueba de equidad</a></p>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BLUE = '#005293', RED = '#D21034';
+
+  /* ---------- Movimiento con GSAP (si no carga, todo queda visible) ---------- */
+  function animarPagina(){
+    if (!window.gsap || reduce) return;
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+
+    var tl = gsap.timeline({defaults:{ease:'power3.out'}});
+    tl.from('.topbar > *, .para', {y:-14, opacity:0, duration:.6, stagger:.08});
+    if (window.SplitText){
+      var st = SplitText.create('#titulo', {type:'words', mask:'words'});
+      tl.from(st.words, {yPercent:110, duration:.8, stagger:.035}, '-=.3');
+    }
+    tl.from('.intro-r > *', {y:18, opacity:0, duration:.7, stagger:.1}, '-=.5')
+      .from('.sim', {y:40, opacity:0, scale:.985, duration:.9}, '-=.5');
+
+    ScrollTrigger.batch('.rv', {start:'top 88%', once:true,
+      onEnter: function(b){ gsap.fromTo(b, {y:36, opacity:0}, {y:0, opacity:1, duration:.8, ease:'power3.out', stagger:.1, overwrite:true, clearProps:'transform,opacity'}); }});
+
+    ScrollTrigger.batch('.curso', {start:'top 90%', once:true,
+      onEnter: function(b){
+        gsap.fromTo(b, {y:50, opacity:0}, {y:0, opacity:1, duration:.9, ease:'power3.out', stagger:.08, overwrite:true, clearProps:'transform,opacity'});
+        gsap.fromTo(b.map(function(c){ return c.querySelector('.ph img'); }), {scale:1.25}, {scale:1, duration:1.4, ease:'power2.out', stagger:.08, clearProps:'transform'});
+      }});
+
+    gsap.to('#band-bg', {yPercent:12, ease:'none', scrollTrigger:{trigger:'#pais', start:'top bottom', end:'bottom top', scrub:true}});
+
+    document.querySelectorAll('.stats').forEach(function(s){
+      ScrollTrigger.create({trigger:s, start:'top 85%', once:true, onEnter:function(){
+        s.querySelectorAll('[data-count]').forEach(function(el){
+          var o = {v:0}, fin = +el.dataset.count, suf = el.dataset.suffix || '';
+          gsap.to(o, {v:fin, duration:1.6, ease:'power2.out', onUpdate:function(){ el.textContent = Math.round(o.v).toLocaleString('en-US') + suf; }});
+        });
+      }});
+    });
+
+    var yb = document.getElementById('yearbar');
+    ScrollTrigger.create({trigger:yb, start:'top 90%', once:true, onEnter:function(){
+      gsap.from(yb.children, {scaleY:0, transformOrigin:'bottom', duration:.5, ease:'back.out(2)', stagger:.018});
+    }});
+
+    var bars = document.getElementById('bars');
+    ScrollTrigger.create({trigger:bars, start:'top 85%', once:true, onEnter:function(){
+      gsap.from(bars.querySelectorAll('.track i'), {width:0, duration:1.1, ease:'power3.out', stagger:.04});
+    }});
+
+    gsap.from('.step .n', {scrollTrigger:{trigger:'.steps', start:'top 80%'}, rotate:-90, scale:0, duration:.6, ease:'back.out(2)', stagger:.1, clearProps:'transform'});
+    window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+  }
+
+  /* ---------- Filtro de cursos ---------- */
+  var fbtns = document.querySelectorAll('.filtro button');
+  fbtns.forEach(function(b){ b.addEventListener('click', function(){
+    fbtns.forEach(function(o){ o.setAttribute('aria-pressed', o === b); });
+    var f = b.dataset.f, vis = [];
+    document.querySelectorAll('.curso').forEach(function(c){ var on = f === 'todos' || c.dataset.k === f; c.hidden = !on; if (on) vis.push(c); });
+    if (window.gsap && !reduce) gsap.fromTo(vis, {y:24, opacity:0}, {y:0, opacity:1, duration:.5, ease:'power3.out', stagger:.05, overwrite:true, clearProps:'transform,opacity'});
+  }); });
+
+  /* ---------- Simulación ---------- */
+  var chat = document.getElementById('chat'), panel = document.getElementById('panel');
+  var stagesEl = document.getElementById('stages'), estado = document.getElementById('estado');
+  var pausaBtn = document.getElementById('pausa');
+
+  function ring(pct, label){
+    var r = 62, C = 2*Math.PI*r;
+    return '<div class="ring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="'+r+'"/><circle class="fg" cx="75" cy="75" r="'+r+'" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'"/></svg><div class="num"><div><span class="rn">0</span>%<small>'+label+'</small></div></div></div>';
+  }
+  function setRing(el, pct){
+    var fg = el.querySelector('.fg'), C = 2*Math.PI*62, n = el.querySelector('.rn');
+    fg.style.strokeDashoffset = (C*(1-pct/100)).toFixed(1);
+    fg.style.stroke = pct >= 80 ? 'var(--ok)' : 'var(--red)';
+    var from = +n.textContent, t0 = null;
+    function f(ts){ if(!t0) t0 = ts; var p = Math.min((ts-t0)/1200,1); n.textContent = Math.round(from+(pct-from)*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f); }
+    reduce ? (n.textContent = pct) : requestAnimationFrame(f);
+  }
+  function fillBars(root){ root.querySelectorAll('.track i[data-w]').forEach(function(i){ i.style.width = i.dataset.w + '%'; }); }
+  function skillRows(list, cls){
+    return list.map(function(s){ return '<div class="skill"><span>'+s[0]+'</span><span class="track"><i class="'+(cls||'')+'" data-w="'+s[1]+'"></i></span><span class="v">'+s[1]+'</span></div>'; }).join('');
+  }
+  function confetti(){
+    if (reduce) return;
+    var box = document.createElement('div'); box.className = 'confetti';
+    for (var i = 0; i < 40; i++){ var p = document.createElement('i'); p.style.left = (Math.random()*100)+'%'; p.style.background = [BLUE, RED, '#C9D6E6'][i%3]; p.style.animationDelay = (Math.random()*.6)+'s'; box.appendChild(p); }
+    panel.appendChild(box); setTimeout(function(){ box.remove(); }, 3200);
+  }
+
+  var NET = '<svg class="net" viewBox="0 0 560 240" role="img" aria-label="Red con dos computadoras, un switch y un router">'+
+    '<line class="wire" x1="95" y1="70" x2="280" y2="120"/><line class="wire" x1="95" y1="185" x2="280" y2="120"/><line class="wire" x1="280" y1="120" x2="455" y2="120"/>'+
+    '<g class="dev"><rect x="35" y="45" width="120" height="50" rx="10"/><text x="95" y="75" text-anchor="middle">PC 1</text></g><text class="ip" x="95" y="112" text-anchor="middle">192.168.1.10</text>'+
+    '<g class="dev"><rect x="35" y="160" width="120" height="50" rx="10"/><text x="95" y="190" text-anchor="middle">PC 2</text></g><text class="ip q" id="ip2" x="95" y="228" text-anchor="middle">¿ ? . ¿ ? . ¿ ? . ¿ ?</text>'+
+    '<g class="dev"><rect x="225" y="95" width="110" height="50" rx="10"/><text x="280" y="125" text-anchor="middle">Switch</text></g>'+
+    '<g class="dev"><rect x="400" y="95" width="110" height="50" rx="10"/><text x="455" y="125" text-anchor="middle">Router</text></g><text class="ip" x="455" y="162" text-anchor="middle">192.168.1.1</text>'+
+    '<circle class="pkt" id="pkt" r="8" cx="95" cy="70" opacity="0"/></svg>';
+
+  function animPacket(from, ok, done){
+    var p = document.getElementById('pkt'); if (!p) return done && done();
+    var path = from === 1 ? [[95,70],[280,120],[455,120]] : [[95,185],[280,120],[455,120]];
+    if (!ok) path = path.slice(0,2);
+    p.setAttribute('class', ok ? 'pkt' : 'pkt bad'); p.setAttribute('opacity','1');
+    var seg = 0, t0 = null, dur = 700;
+    if (reduce){ p.setAttribute('cx', path[path.length-1][0]); p.setAttribute('cy', path[path.length-1][1]); return done && done(); }
+    function f(ts){ if(!t0) t0 = ts; var k = Math.min((ts-t0)/dur,1), a = path[seg], b = path[seg+1];
+      p.setAttribute('cx', a[0]+(b[0]-a[0])*k); p.setAttribute('cy', a[1]+(b[1]-a[1])*k);
+      if (k<1) return requestAnimationFrame(f);
+      seg++; t0 = null;
+      if (seg < path.length-1) return requestAnimationFrame(f);
+      setTimeout(function(){ p.setAttribute('opacity','0'); done && done(); }, 350);
+    }
+    requestAnimationFrame(f);
+  }
+  function term(html){ var t = document.getElementById('term'); if (t) t.innerHTML = html; }
+
+  var STAGES = [
+    { k:'01', t:'Diagnóstico',
+      panel: function(){ return '<div class="view"><div class="panel-head"><h3>Perfil de Daniela</h3><span class="tag">Se arma con la conversación</span></div>'+
+        '<div class="skills">'+skillRows([['Soporte de equipos',70],['Redes domésticas',45],['Ofimática',65],['Python básico',30]])+'</div><div class="chips" id="chips"></div></div>'; },
+      beats: [
+        {me:1, t:'Hola. Soy Daniela, tengo 20 años y vivo en Tocumen. Vi en Empleo 2.0 una vacante de asistente de redes, pero no sé si califico.'},
+        {t:'Hola, Daniela. Lo revisamos juntos. ¿Qué has hecho con computadoras o con redes?'},
+        {me:1, t:'Arreglo las computadoras de los vecinos y configuré el wifi de la casa de mi tía. En el colegio vi Excel y un poco de Python.'},
+        {t:'Muy bien. Con eso ya armé tu perfil. Míralo a la derecha.', act:function(){ fillBars(panel); var ch = document.getElementById('chips');
+          ['Bachiller','Tocumen','Disponible de inmediato','Inglés básico'].forEach(function(s,i){ later(function(){ ch.insertAdjacentHTML('beforeend','<span>'+s+'</span>'); }, 250*i); }); }}
+      ]},
+    { k:'02', t:'Vacante',
+      panel: function(){ return '<div class="view"><div class="panel-head"><h3>Comparación con la vacante</h3><span class="tag red">Vacante de Empleo 2.0</span></div>'+
+        '<div class="vac">'+ring(58,'de ajuste')+'<div class="vcard"><span class="src2">Empleo 2.0 · Tocumen</span><h4>Asistente de redes</h4><p>Empresa de logística · jornada completa</p></div></div><ul class="reqs" id="reqs"></ul></div>'; },
+      beats: [
+        {t:'Comparé tu perfil con lo que pide la vacante.', act:function(){ setRing(panel.querySelector('.ring'),58);
+          var r = document.getElementById('reqs');
+          [['ok','Soporte a usuarios'],['ok','Manejo de Office'],['no','Direccionamiento IP y subredes'],['no','Configuración de switches'],['no','Nociones de CCNA']].forEach(function(q,i){
+            later(function(){ r.insertAdjacentHTML('beforeend','<li class="'+q[0]+'"><i>'+(q[0]==='ok'?'✓':'✕')+'</i>'+q[1]+'</li>'); }, 300*i); }); }},
+        {t:'Tienes un <b>58 %</b> de lo que piden. Te faltan tres temas de redes.'},
+        {me:1, t:'¿Entonces no me sirve?'},
+        {t:'Sí te sirve. Te armo un curso solo con lo que te falta, y cuando lo termines le envío tu perfil a la empresa.'}
+      ]},
+    { k:'03', t:'Curso',
+      panel: function(){ return '<div class="view"><div class="panel-head"><h3>Curso: Redes para la vacante</h3><span class="tag">Armado por la IA para Daniela</span></div><ol class="ruta" id="ruta"></ol>'+
+        '<div class="sum" id="sum" hidden><span><b>4 semanas</b> · 1 hora al día</span><span><b>WhatsApp</b> o en la Infoplaza</span><span><b>Tutor</b> que da seguimiento</span></div></div>'; },
+      beats: [
+        {t:'Estoy armando tu curso…', act:function(){ var r = document.getElementById('ruta');
+          [['1','Direcciones IP y máscaras','Lección y práctica guiada','2 días'],['2','Subredes','Cálculo con ejercicios','3 días'],['3','Switches y VLAN','Laboratorio simulado','4 días'],['4','Routers y rutas','Laboratorio simulado','4 días'],['5','Laboratorio integrado','Una red completa de oficina','3 días'],['C','Simulacro de CCNA','Preguntas tipo examen','2 días']].forEach(function(l,i){
+            later(function(){ r.insertAdjacentHTML('beforeend','<li class="'+(l[0]==='C'?'cert':'')+'"><span class="n">'+l[0]+'</span><div><b>'+l[1]+'</b><small>'+l[2]+'</small></div><span class="d">'+l[3]+'</span></li>'); }, 380*i); });
+          later(function(){ document.getElementById('sum').hidden = false; }, 380*6); }},
+        {t:'Listo. Te armé un curso de <b>cuatro semanas</b>, una hora al día. Lo haces por aquí o en la Infoplaza de tu corregimiento.'},
+        {me:1, t:'Empecemos.'}
+      ]},
+    { k:'04', t:'Lección',
+      panel: function(){ return '<div class="view"><div class="panel-head"><h3>Lección 1 · Direcciones IP</h3><span class="tag">Curso de redes</span></div>'+NET+'<div class="term" id="term">C:\\&gt; _</div></div>'; },
+      beats: [
+        {t:'Cada equipo de una red tiene una dirección IP, como cada casa tiene su número. Mira la red de la oficina.'},
+        {t:'La PC 1 tiene <code>192.168.1.10</code> y el router <code>192.168.1.1</code>. Los primeros tres números son iguales: están en la misma red.', act:function(){
+          term('C:\\&gt; ping 192.168.1.1'); animPacket(1, true, function(){ term('C:\\&gt; ping 192.168.1.1<br><span class="okc">Respuesta desde 192.168.1.1: tiempo=2 ms</span>'); }); }},
+        {me:1, t:'Ah, por eso se pueden ver. ¿Y la PC 2?'},
+        {t:'La PC 2 todavía no tiene dirección. Esa te toca a ti.'}
+      ]},
+    { k:'05', t:'Práctica',
+      panel: function(){ return '<div class="view"><div class="panel-head"><h3>Práctica · Configura la PC 2</h3><span class="tag red">Puede responder usted</span></div>'+NET+
+        '<div class="quiz"><p class="q">¿Qué dirección le pones a la PC 2 para que llegue al router?</p><div class="opts" id="opts">'+
+        ['192.168.2.20','192.168.1.20','10.0.0.20','192.168.1.1'].map(function(o){ return '<button type="button" data-ip="'+o+'">'+o+'</button>'; }).join('')+
+        '</div><p class="hint">Elija una respuesta o espere y Daniela contesta.</p></div><div class="term" id="term">C:\\&gt; _</div></div>'; },
+      beats: [
+        {t:'Elige la dirección para la PC 2.', act:function(){ armQuiz(); }},
+        {wait:'quiz'}
+      ]},
+    { k:'06', t:'Certificación',
+      panel: function(){ return '<div class="view"><div class="panel-head"><h3>Avance de Daniela · semana 4</h3><span class="tag">Curso terminado</span></div>'+
+        '<div class="final"><div class="skills">'+skillRows([['Direccionamiento IP',92],['Subredes',84],['Switches y VLAN',78],['Routers y rutas',80],['Simulacro CCNA',81]],'t')+'</div>'+ring(91,'de ajuste')+'</div><div id="badges"></div></div>'; },
+      beats: [
+        {t:'Daniela, terminaste el curso. Mira cómo cambió tu perfil.', act:function(){ fillBars(panel); later(function(){ setRing(panel.querySelector('.ring'),91); },300); }},
+        {t:'Ahora cumples el <b>91 %</b> de lo que pide la vacante. Ya envié tu perfil a la empresa por Empleo 2.0.', act:function(){
+          var b = document.getElementById('badges');
+          b.insertAdjacentHTML('beforeend','<div class="sent"><span class="i">✓</span><div><b>Perfil enviado a la empresa</b><small>Asistente de redes · Empleo 2.0</small></div></div>');
+          later(function(){ b.insertAdjacentHTML('beforeend','<div class="badge"><span class="i">CCNA</span><div><b>Siguiente paso: examen oficial CCNA</b><small>Preparación con Cisco Networking Academy</small></div></div>'); },700); }},
+        {me:1, t:'¡Me llamaron para una entrevista el jueves!', act:confetti},
+        {t:'¡Excelente! Mañana a las 6 p. m. practicamos la entrevista aquí mismo.'}
+      ]}
+  ];
+
+  STAGES.forEach(function(s,i){
+    var li = document.createElement('li');
+    li.innerHTML = '<button type="button"><span class="k">'+s.k+'</span><span class="t">'+s.t+'</span><span class="p"></span></button>';
+    li.firstChild.addEventListener('click', function(){ go(i); });
+    stagesEl.appendChild(li);
+  });
+
+  var timers = [], cur = 0, beat = 0, paused = false, gen = 0, waitingQuiz = false, quizUser = false;
+  function later(fn, ms){ var g = gen; timers.push(setTimeout(function(){ if (g === gen) fn(); }, reduce ? 0 : ms)); }
+  function clearAll(){ timers.forEach(clearTimeout); timers = []; gen++; }
+  function bubble(m){ var d = document.createElement('div'); d.className = 'msg ' + (m.me ? 'me' : 'ai'); d.innerHTML = m.t; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; }
+  function typing(){ var d = document.createElement('div'); d.className = 'typing'; d.innerHTML = '<i></i><i></i><i></i>'; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; }
+  function markStages(){ [].forEach.call(stagesEl.querySelectorAll('button'), function(b,i){ b.classList.toggle('on', i === cur); b.classList.toggle('done', i < cur); }); }
+
+  function go(i){
+    clearAll(); cur = i; beat = 0; waitingQuiz = false;
+    if (i === 0) chat.innerHTML = '';
+    else chat.insertAdjacentHTML('beforeend','<div class="msg div">— '+STAGES[i].t+' —</div>');
+    panel.innerHTML = STAGES[i].panel(); markStages();
+    if (!paused) next();
+  }
+  function next(){
+    if (paused) return;
+    var st = STAGES[cur];
+    if (beat >= st.beats.length){
+      if (cur < STAGES.length-1) later(function(){ go(cur+1); }, 1800);
+      else { estado.textContent = 'Fin de la simulación'; later(function(){ estado.textContent = 'Reproduciendo'; go(0); }, 9000); }
+      return;
+    }
+    var b = st.beats[beat++];
+    if (b.wait === 'quiz'){ waitingQuiz = true; later(function(){ if (waitingQuiz && !quizUser) answer('192.168.2.20', true); }, 4500); return; }
+    if (b.me){ later(function(){ bubble(b); b.act && b.act(); later(next, 1300); }, 900); }
+    else { var w; later(function(){ w = typing(); }, 300); later(function(){ w && w.remove(); bubble(b); b.act && b.act(); later(next, 2300); }, 1400); }
+  }
+
+  var FEED = {
+    '192.168.2.20': 'Casi. El tercer número es <b>2</b>, así que la PC 2 queda en otra red y el paquete no llega. Prueba otra vez.',
+    '10.0.0.20': 'Esa dirección es de una red distinta. Fíjate en los primeros tres números del router.',
+    '192.168.1.1': 'Esa ya la tiene el router. Dos equipos no pueden tener la misma dirección.',
+    '192.168.1.20': '¡Correcto! Misma red que el router y una dirección libre. Mira el ping.'
+  };
+  function armQuiz(){
+    quizUser = false;
+    [].forEach.call(document.querySelectorAll('#opts button'), function(btn){ btn.addEventListener('click', function(){ quizUser = true; answer(btn.dataset.ip, false); }); });
+  }
+  function answer(ip, auto){
+    var btn = document.querySelector('#opts button[data-ip="'+ip+'"]'); if (!btn || btn.disabled) return;
+    var ok = ip === '192.168.1.20';
+    bubble({me:1, t:'<code>'+ip+'</code>'});
+    btn.classList.add(ok ? 'right' : 'wrong'); btn.disabled = true;
+    var ip2 = document.getElementById('ip2'); ip2.textContent = ip; ip2.setAttribute('class','ip ' + (ok ? 'good' : 'q'));
+    term('C:\\&gt; ping 192.168.1.1');
+    animPacket(2, ok, function(){ term('C:\\&gt; ping 192.168.1.1<br>' + (ok ? '<span class="okc">Respuesta desde 192.168.1.1: tiempo=3 ms</span>' : '<span class="errc">Host de destino inaccesible</span>')); });
+    var w = typing();
+    later(function(){ w.remove(); bubble({t:FEED[ip]});
+      if (ok){
+        [].forEach.call(document.querySelectorAll('#opts button'), function(b){ b.disabled = true; });
+        waitingQuiz = false;
+        later(function(){ bubble({t:'Así trabajamos cada lección: te explico, practicas y te corrijo en el momento. Seguimos con subredes.'}); later(next, 2200); }, 1600);
+      } else if (auto){ later(function(){ answer('192.168.1.20', true); }, 2600); }
+    }, 1300);
+  }
+
+  pausaBtn.addEventListener('click', function(){
+    paused = !paused; pausaBtn.textContent = paused ? 'Continuar' : 'Pausar';
+    estado.textContent = paused ? 'En pausa' : 'Reproduciendo';
+    if (!paused){ var p = cur; clearAll(); cur = p; next(); } else clearAll();
+  });
+  document.getElementById('reinicio').addEventListener('click', function(){ paused = false; pausaBtn.textContent = 'Pausar'; estado.textContent = 'Reproduciendo'; go(0); });
+
+  /* ---------- Año y tablero ---------- */
+  var yb = document.getElementById('yearbar'), ferias = {10:1, 36:1};
+  for (var i = 0; i < 53; i++){ var c = document.createElement('i'); if (ferias[i]) c.className = 'feria'; yb.appendChild(c); }
+  var zonas = [['24 de Diciembre',640,310,140],['Pedregal',520,260,118],['Tocumen',480,230,102],['Las Cumbres',410,190,86],['Curundú',300,150,71],['Ancón',220,95,44]];
+  var bars = document.getElementById('bars');
+  zonas.forEach(function(z){
+    var row = document.createElement('div'); row.className = 'bar';
+    var w = [z[3], z[2]-z[3], z[1]-z[2]].map(function(n){ return (n/640*100).toFixed(1)+'%'; });
+    row.innerHTML = '<span>'+z[0]+'</span><span class="track"><i class="c" style="width:'+w[0]+'"></i><i class="b" style="width:'+w[1]+'"></i><i class="a" style="width:'+w[2]+'"></i></span><span class="v">'+z[3]+'</span>';
+    bars.appendChild(row);
+  });
+
+  animarPagina();
+  go(0);
+})();
+</script>
+</body>
+</html>
