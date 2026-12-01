@@ -81,6 +81,8 @@ Names only. Set them in Vercel (or your shell for local tests).
 
 ## Run locally without touching real data
 
+Copy `.env.example` to `.env.local` and fill in your keys.
+
 ```bash
 npm install
 OPENROUTER_API_KEY=... node herramientas/servidor-local.mjs
